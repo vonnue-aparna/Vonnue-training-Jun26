@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <script type="module" src="/js/main.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="head-text">
+        <div class="empty-div"></div>
+        <h1 class="heading">Task Manager</h1>
+        <p class="tagline">Organize your work efficiently</p>
+      </div>
+    </header>
+    <main>
+      <div class="main-container">
+        <div class="updates-container">
+          <div class="card total-card">
+            <p class="total-number">4</p>
+            <p class="card-title">Total</p>
+          </div>
+          <div class="card completed-card">
+            <p class="completed-number">1</p>
+            <p class="card-title">Completed</p>
+          </div>
+          <div class="card pending-card">
+            <p class="pending-number">3</p>
+            <p class="card-title">Pending</p>
+          </div>
+        </div>
+        <div id="open-modal">
+          <button class="add-btn">
+            <p>Add Task</p>
+            <div class="add-icon">+</div>
+          </button>
+        </div>
+        <div class="tasks-container">
+          <div class="tasks-head">
+            <p class="tasks-heading">Your Tasks</p>
+            <p class="tasksNumber"><span id="no-of-tasks">4</span> tasks</p>
+          </div>
+
+          <div class="tasks-body">
+            <div class="task-card">
+              <div class="card-head">
+                <div class="task-title">Create Login Page</div>
+                <div class="card-priority">
+                  <div class="priority-dot"></div>
+                  <div class="priority-text">High</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-body-item">
+                  <p class="card-item-title">Assigned</p>
+                  <p class="assigned-name">Rahul</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Due</p>
+                  <p class="date">25-Aug-2026</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Status</p>
+                  <p class="status">Pending</p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button id="complete-btn">
+                  <img src="/images/tick-btn.svg" alt="tick button" />
+                  <div class="complete-text">Completed</div>
+                </button>
+                <button id="dlt-btn">
+                  <img src="images/dlt-btn.svg" alt="delete button" />
+                </button>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="card-head">
+                <div class="task-title">Create Login Page</div>
+                <div class="card-priority">
+                  <div class="priority-dot"></div>
+                  <div class="priority-text">High</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-body-item">
+                  <p class="card-item-title">Assigned</p>
+                  <p class="assigned-name">Rahul</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Due</p>
+                  <p class="date">25-Aug-2026</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Status</p>
+                  <p class="status">Pending</p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button id="complete-btn">
+                  <img src="/images/tick-btn.svg" alt="tick button" />
+                  <div class="complete-text">Completed</div>
+                </button>
+                <button id="dlt-btn">
+                  <img src="images/dlt-btn.svg" alt="delete button" />
+                </button>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="card-head">
+                <div class="task-title">Create Login Page</div>
+                <div class="card-priority">
+                  <div class="priority-dot"></div>
+                  <div class="priority-text">High</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-body-item">
+                  <p class="card-item-title">Assigned</p>
+                  <p class="assigned-name">Rahul</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Due</p>
+                  <p class="date">25-Aug-2026</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Status</p>
+                  <p class="status">Pending</p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button id="complete-btn">
+                  <img src="/images/tick-btn.svg" alt="tick button" />
+                  <div class="complete-text">Completed</div>
+                </button>
+                <button id="dlt-btn">
+                  <img src="images/dlt-btn.svg" alt="delete button" />
+                </button>
+              </div>
+            </div>
+            <div class="task-card">
+              <div class="card-head">
+                <div class="task-title">Create Login Page</div>
+                <div class="card-priority">
+                  <div class="priority-dot"></div>
+                  <div class="priority-text">High</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-body-item">
+                  <p class="card-item-title">Assigned</p>
+                  <p class="assigned-name">Rahul</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Due</p>
+                  <p class="date">25-Aug-2026</p>
+                </div>
+                <div class="card-body-item">
+                  <p class="card-item-title">Status</p>
+                  <p class="status">Pending</p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button id="complete-btn">
+                  <img src="/images/tick-btn.svg" alt="tick button" />
+                  <div class="complete-text">Completed</div>
+                </button>
+                <button id="dlt-btn">
+                  <img src="images/dlt-btn.svg" alt="delete button" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer"></div>
+      </div>
+    </main>
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-head">
+          <div class="modal-heading">New Task</div>
+          <button id="modal-close">
+            <img src="images/close-btn.svg" alt="" />
+          </button>
+        </div>
+        <div class="modal-tagline">All fields are required</div>
+        <form class="modal-form">
+          <div class="form-item">
+            <label for="task-name">Task Name</label>
+            <input
+              type="text"
+              name="task-name"
+              id="task-name"
+              placeholder="e.g. Create Login Page"
+            />
+            <span id="task-name-error" class="error-message"></span>
+          </div>
+
+          <div class="form-item">
+            <label for="priority">Priority</label>
+            <select name="priority" id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <span id="priority-error" class="error-message"></span>
+          </div>
+
+          <div class="form-item">
+            <label for="assignee">assignee</label>
+            <input
+              type="text"
+              name="assignee"
+              id="assignee"
+              placeholder="e.g. Rahul"
+            />
+            <span id="assignee-error" class="error-message"></span>
+          </div>
+
+          <div class="form-item">
+            <label for="due-date">due-date</label>
+            <input type="date" name="due-date" id="due-date" />
+            <span id="due-date-error" class="error-message"></span>
+          </div>
+        </form>
+        <div id="add-task">
+          <button type="submit" class="add-btn">
+            <p>Add Task</p>
+            <div class="add-icon">+</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

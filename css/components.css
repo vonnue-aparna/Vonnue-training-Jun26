@@ -1,0 +1,274 @@
+.head-text {
+  width: 896px;
+  height: 192px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 32px 32px 32px;
+}
+.heading {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 60px;
+  letter-spacing: -1.2px;
+  margin: 0;
+}
+.tagline {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  margin: 0;
+  color: #7a7060;
+}
+.empty-div {
+  width: 832px;
+  height: 16px;
+}
+.card {
+  width: 269.33px;
+  height: 73px;
+  border: 1px solid var(--border-color);
+  padding: 12px 16px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 8px;
+  background-color: var(--bg-color-2);
+  justify-content: center;
+}
+.card p {
+  margin: 0;
+}
+.total-number,
+.completed-number,
+.pending-number {
+  font-size: 24px;
+  font-weight: 500;
+  font-family: "DM Mono", monospace;
+}
+.pending-number {
+  color: #e17100;
+}
+.completed-number {
+  color: #009966;
+}
+
+.total-number {
+  color: var(--bg-color-3);
+}
+.card-title {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-family: " DM Sans ", sans-serif;
+  font-weight: 500;
+  line-height: 12.5px;
+  color: #7a7060;
+}
+.add-btn {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+  height: 36px;
+  border-radius: 6px;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 8px;
+  background-color: var(--bg-color-3);
+  border: none;
+  color: white;
+}
+.add-icon {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  flex-wrap: wrap;
+}
+.tasks-heading {
+  font-family: " DM Sans ", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: var(--bg-color-3);
+  font-weight: 600;
+}
+.tasksNumber {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.task-title {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19.25px;
+  letter-spacing: 0px;
+}
+.card-priority {
+  width: 49px;
+  height: 23px;
+  background-color: var(--high-priority-bg);
+  border: 1px solid var(--high-priority-border);
+  gap: 4px;
+  padding-top: 2px;
+  padding-right: 8px;
+  padding-bottom: 2px;
+  padding-left: 8px;
+  border-radius: 33554400px;
+  display: flex;
+  justify-content: center;
+
+  align-items: center;
+}
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--high-priority-dot);
+}
+.priority-text {
+  color: var(--high-priority-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.card-body-item {
+  display: grid;
+  grid-template-columns: 56px auto;
+  grid-template-rows: 14px;
+  gap: 8px;
+  align-items: center;
+}
+.card-item-title {
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 13.33px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  font-family: "DM Mono", monospace;
+  color: var(--text-color-1);
+}
+.assigned-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  font-family: "DM Mono", monospace;
+}
+.card-body p {
+  margin: 0;
+}
+.date {
+  color: var(--text-color-1);
+  font-size: 12px;
+  font-weight: 400;
+  font-family: " DM Mono ", monospace;
+  line-height: 16px;
+}
+.status {
+  color: var(--text-color-2);
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-family: "DM Mono", monospace;
+}
+#complete-btn {
+  height: 28px;
+  background-color: var(--bg-color-4);
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#dlt-btn {
+  border-radius: 6px;
+  border: none;
+  width: 28px;
+  height: 28px;
+  background-color: var(--bg-color-2);
+}
+.footer {
+  width: 832px;
+  height: 40px;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#modal-close {
+  background: none;
+  border: none;
+}
+.modal-heading {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0%;
+}
+.modal-tagline {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0%;
+  color: var(--text-color-1);
+}
+.modal-form {
+  display: grid;
+  grid-template-columns: repeat(2, 218px);
+  grid-template-rows: repeat(2, 80px);
+  gap: 16px;
+}
+.form-item {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+.form-item label {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 13.33px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-color-1);
+}
+.form-item input,
+#priority,
+.form-item option {
+  border: 1px solid var(--border-color);
+  height: 40px;
+  opacity: 1;
+  padding-right: 12px;
+  padding-left: 12px;
+  border-radius: 8px;
+  border-width: 1px;
+  background-color: var(--bg-color-2);
+}
+.add-task-modal {
+  display: flex;
+  justify-content: end;
+}
+button {
+  cursor: pointer;
+}
+.error-message {
+  color: var(--error-color);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  
+}
