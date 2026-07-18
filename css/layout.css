@@ -1,0 +1,426 @@
+header {
+    width: 100%;
+    height: 192px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header .headingContainer {
+    height: 100%;
+    max-width: 896px;
+    width: 896px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 40px;
+    padding-right: 32px;
+    padding-bottom: 32px;
+    padding-left: 32px;
+}
+header h1 {
+    font-weight: 400;
+    size: 48px;
+    line-height: 60px;
+    letter-spacing: -1.2px;
+    /* width: 288px;
+    height: 60px; */
+}
+header span {
+    font-family: "DM Sans";
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    color: #7a7060;
+}
+
+.space {
+    height: 8px;
+}
+.mainContent {
+    display: flex;
+    flex-direction: column;
+    width: 896px;
+    max-width: 896px;
+    gap: 32px;
+    padding-right: 32px;
+    padding-bottom: 40px;
+    padding-left: 32px;
+}
+.statistics {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+.statisticsCard {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-grow: 1;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    border: soldi 1px;
+    border-radius: 8px;
+    border-width: 1px;
+    background-color: #ffffff;
+}
+.statisticsCard .number {
+    font-family: "DM Mono";
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    color: #1a1a1a;
+}
+
+.statisticsCard.total .number {
+    color: #1a1a1a;
+}
+.statisticsCard.pending .number {
+    color: #e17100;
+}
+.statisticsCard.completed .number {
+    color: #009966;
+}
+.statisticsCard .text {
+    font-family: "DM Sans";
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7a7060;
+}
+.addTaskButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 105px;
+    height: 36px;
+    gap: 8px;
+    padding-right: 16px;
+    padding-left: 16px;
+    background-color: #1a1a1a;
+    border-radius: 6px;
+}
+.addTaskButton span {
+    white-space: nowrap;
+    color: #ffffff;
+    font-family: "DM Sans";
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    text-align: center;
+}
+.addTaskButton svg {
+    min-width: 13px;
+}
+.tasksHeadingContainer {
+    display: flex;
+    justify-content: space-between;
+}
+.tasksHeadingContainer .tasksHeading {
+    font-family: "DM Sans";
+    font-weight: 600;
+    font-style: "SemiBold";
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+}
+.tasksHeadingContainer .noOfTasks {
+    font-family: "DM Mono";
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #7a7060;
+}
+.tasksContainer {
+    padding-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+.taskCard {
+    display: flex;
+    height: 174px;
+    gap: 12px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 16px;
+    flex-direction: column;
+}
+.taskCard.completed {
+    background-color: #ecfdf566;
+    border: solid 1px;
+    border-radius: 8px;
+    border-color: #a4f4cf;
+}
+.taskCard.completed .cardTitle {
+    text-decoration: line-through;
+    color: #7a7060;
+}
+.taskCard .firstRow {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+.firstRow .cardTitle {
+    font-family: "DM Sans";
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19.25px;
+    letter-spacing: 0px;
+}
+.priority {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding-top: 2px;
+    padding-right: 8px;
+    padding-bottom: 2px;
+    padding-left: 8px;
+    border-radius: 33554400px;
+    border-width: 1px;
+}
+.priority.high {
+    background-color: #ffccd3;
+}
+.priority.medium {
+    background-color: #fee685;
+}
+.priority.low {
+    background-color: #a4f4cf;
+}
+.priority.high span,
+.priority.high svg path {
+    color: #c70036;
+}
+.priority.medium span,
+.priority.medium svg path {
+    fill: #bb4d00;
+    color: #bb4d00;
+}
+.priority.low span,
+.priority.low svg path {
+    fill: #007a55;
+    color: #007a55;
+}
+.priority span {
+    font-family: "DM Sans";
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 11px;
+    line-height: 16.5px;
+    letter-spacing: 0px;
+}
+.secondRow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.row .property {
+    font-family: "DM Mono";
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 13.33px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    width: 56px;
+    /* margin-right: auto; */
+}
+.row .name {
+    font-family: "DM Mono";
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+}
+.row .due {
+    font-family: "DM Mono";
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+}
+.row .status {
+    font-family: "DM Mono";
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+}
+.row .status.pending {
+    color: #e17100;
+}
+.row .status.completed {
+    color: #009966;
+}
+.thirdRow {
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: solid 1px #0f0f140f;
+}
+.completeButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    height: 28px;
+    gap: 4px;
+    border-radius: 6px;
+    background-color: #ebe6de;
+}
+.deleteButton {
+    background: none;
+    border: none;
+    width: 28px;
+    height: 28px;
+}
+.deleteButton:hover {
+    border: solid #e53333;
+    border-radius: 6px;
+    border-width: 1.5px;
+}
+.taskModal {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 16px;
+    border-radius: 12px;
+    border-width: 1px;
+    padding: 24px;
+    background-color: #ffffff;
+}
+.taskModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.taskModalHeading {
+    font-family: "DM Sans";
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0%;
+}
+.closeButton {
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+}
+.taskModal .subHeading {
+    font-family: "DM Sans";
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0%;
+    color: #7a7060;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: "DM Mono";
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 13.33px;
+    letter-spacing: 0.5px;
+    color: #7a7060;
+}
+form label {
+    color: #7a7060;
+    text-transform: uppercase;
+}
+form input,
+form select {
+    width: 218px;
+    height: 40px;
+    padding-right: 12px;
+    padding-left: 12px;
+    border-radius: 8px;
+    border-width: 1px;
+    background: none;
+    border-color: #0f0f141f;
+}
+form input.invalid,
+form select.invalid {
+    border-color: red;
+}
+.error {
+    color: red;
+}
+.dueDate {
+    color: #7a7060;
+}
+form .row1 {
+    display: flex;
+    gap: 16px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+footer {
+    display: flex;
+    justify-content: flex-end;
+}
+select,
+::picker(select) {
+    appearance: base-select;
+    border: solid 1px #0f0f141f;
+    border-radius: 8px;
+}
+::picker(select) {
+    margin-top: 4px;
+}
+select::picker-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 60%;
+}
+select {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "DM Sans";
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
+option {
+    color: #7a7060;
+    display: flex;
+    gap: 10px;
+    opacity: 1;
+    padding-top: 10px;
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+    border-radius: 6px;
+}
+option::checkmark {
+    display: none;
+}
+option:focus,
+option:hover {
+    background-color: #3885f51f;
+    color: #1a1a1a;
+}

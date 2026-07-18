@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+            rel="stylesheet"
+        />
+        <title>Task Manager</title>
+        <link rel="stylesheet" href="./css/main.css" />
+        <link rel="stylesheet" href="./css/layout.css" />
+        <link rel="stylesheet" href="./css/pages.css" />
+    </head>
+    <body>
+        <header>
+            <div class="headingContainer">
+                <div class="space"></div>
+                <h1>Task Manager</h1>
+                <span>Organize your work efficiently</span>
+            </div>
+        </header>
+        <main>
+            <div class="mainContent">
+                <div class="statistics">
+                    <div class="statisticsCard total">
+                        <span class="number">0</span>
+                        <span class="text">Total</span>
+                    </div>
+                    <div class="statisticsCard completed">
+                        <span class="number">0</span>
+                        <span class="text">Completed</span>
+                    </div>
+                    <div class="statisticsCard pending">
+                        <span class="number">0</span>
+                        <span class="text">Pending</span>
+                    </div>
+                </div>
+                <div class="addTaskRow">
+                    <button class="addTaskButton">
+                        <span>Add Task</span>
+                        <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 13 13"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M2.70831 6.5H10.2916"
+                                stroke="white"
+                                stroke-width="1.08333"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                            <path
+                                d="M6.5 2.70834V10.2917"
+                                stroke="white"
+                                stroke-width="1.08333"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <div class="tasksSection">
+                    <div class="tasksHeadingContainer">
+                        <span class="tasksheading">Your Tasks</span>
+                        <span class="noOfTasks">0 Tasks</span>
+                    </div>
+                    <div class="tasksContainer"></div>
+                </div>
+            </div>
+        </main>
+        <div class="overlay">
+            <div class="taskModal">
+                <div class="taskModalHeader">
+                    <span class="taskModalHeading">New Task</span>
+                    <button class="closeButton">
+                        <svg
+                            width="32"
+                            height="32"
+                            viewBox="0 0 32 32"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <rect width="32" height="32" rx="8" fill="white" />
+                            <rect
+                                x="0.5"
+                                y="0.5"
+                                width="31"
+                                height="31"
+                                rx="7.5"
+                                stroke="#0F0F14"
+                                stroke-opacity="0.121569"
+                            />
+                            <path
+                                d="M20 12L12 20M12 12L20 20"
+                                stroke="#7A7060"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+                <span class="subHeading">All fields are required</span>
+                <form>
+                    <div class="row1">
+                        <div class="field">
+                            <label for="name">Task Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="e.g:Create Login Page"
+                            />
+                            <span class="error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="priorityInput">Priority</label>
+                            <select name="priorities" id="priorityInput">
+                                <option value="default">Select Priority</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                            <span class="error"></span>
+                        </div>
+                    </div>
+                    <div class="row1">
+                        <div class="field">
+                            <label for="assignee">Assignee</label>
+                            <input
+                                type="text"
+                                id="assignee"
+                                placeholder="e.g.Rahul"
+                            />
+                            <span class="error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate" />
+                            <span class="error"></span>
+                        </div>
+                    </div>
+                    <footer>
+                        <button class="addTaskButton" id="submitButton">
+                            <span>Add Task</span>
+                            <svg
+                                width="13"
+                                height="13"
+                                viewBox="0 0 13 13"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M2.70831 6.5H10.2916"
+                                    stroke="white"
+                                    stroke-width="1.08333"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M6.5 2.70834V10.2917"
+                                    stroke="white"
+                                    stroke-width="1.08333"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+        <script src="/main.js" type="module"></script>
+    </body>
+</html>

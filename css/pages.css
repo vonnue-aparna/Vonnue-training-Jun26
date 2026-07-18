@@ -1,0 +1,39 @@
+@media screen and (width<=768px) {
+    .statistics {
+        gap: 16px;
+    }
+    .tasksContainer {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (width<=425px) {
+    .statistics {
+        grid-template-columns: 1fr 1fr;
+    }
+    .total {
+        grid-column: 1 / span 2;
+    }
+    .addTaskRow {
+        display: flex;
+    }
+    .addTaskButton {
+        flex-grow: 1;
+        flex-direction: row-reverse;
+        height: 48px;
+    }
+    .tasksContainer {
+        grid-template-columns: 1fr;
+    }
+    .overlay {
+        bottom: 0;
+        align-items: flex-end;
+    }
+    .taskModal .row1 {
+        flex-direction: column;
+    }
+    form input,
+    form select {
+        width: 100%;
+    }
+}
