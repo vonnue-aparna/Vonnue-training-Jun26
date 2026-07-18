@@ -1,0 +1,72 @@
+/* New Task Modal */
+
+#new-task-modal-overlay {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	background-color: #00000066;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#new-task-form {
+	position: absolute;
+    left: 0;
+    bottom: 0;
+	z-index: +1;
+	background-color: white;
+	padding: 24px;
+	border-radius: 12px;
+	/* todo fix width tolerance */
+	width: 89vw;
+
+	display: grid;
+    gap: 16px
+}
+
+#new-task-form > span {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+#new-task-top {
+	display: flex;
+	justify-content: space-between;
+}
+
+#new-task-top > h3 {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#new-task-form-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: "DM Mono", monospace;
+    font-weight: 500;
+    font-size: 10px;
+}
+
+.form-label-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+.form-label-input-container > input, .form-label-input-container > select {
+    height: 44px;
+    border: 1px solid #0F0F141F;
+    border-radius: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+@media (min-width: 700px) {
+}

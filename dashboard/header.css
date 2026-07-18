@@ -1,0 +1,36 @@
+/* Header section */
+
+#top-header {
+	padding-bottom: 24px;
+	padding-top: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+#top-heading {
+	font-family: "Playfair Display", serif;
+	font-size: 32px;
+	font-weight: 400;
+}
+
+#small-top-heading {
+	font-family: "DM Sans", sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	color: #7a7060;
+}
+
+
+@media (min-width: 700px) {
+    #top-header {
+        padding-bottom: 32px;
+        padding-top: 40px;
+    }
+}
+
+@media (min-width: 1000px) {
+    #top-header {
+        padding-top: 68px;
+    }
+}

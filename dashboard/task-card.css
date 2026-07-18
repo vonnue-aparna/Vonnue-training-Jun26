@@ -1,0 +1,102 @@
+
+
+/* Task Card */
+
+
+.task-card-bottom {
+    border-top: 1px solid #0F0F141F;
+    padding-top: 8px;
+}
+
+.task-card {
+	background-color: white;
+	padding: 16px;
+	border: 1px solid #0f0f141f;
+	border-radius: 8px;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+    gap:12px
+}
+
+.task-card-top {
+	display: flex;
+	justify-content: space-between;
+}
+
+.task-card-bottom {
+	display: flex;
+	justify-content: stretch;
+}
+
+.complete-task-button {
+	flex-grow: 1;
+}
+
+/* Card details */
+
+
+
+.task-card-detail-container {
+	display: flex;
+    /* todo Replace width with sokmething elses */
+	/* width: 150px; */
+    font-family: "DM Mono", monospace;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.task-card-detail-heading {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.task-card-detail-value {
+    font-size: 12px;
+    font-weight: 500;
+}
+.task-card-due-value {
+    color: #7A7060
+
+}
+.task-card-status-value {
+    color: #E17100;
+}
+
+.task-card-detail {
+	display: flex;
+	justify-content: space-between;
+}
+
+.task-name-heading {
+	font-family: "DM Sans", sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	/* font-style; */
+}
+.task-priority {
+	font-family: "DM Sans", sans-serif;
+	font-size: 11px;
+	font-weight: 500;
+
+    background-color: #FFF1F2;
+    border: 1px solid #FFCCD3;
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2px 8px 2px 8px;
+    gap: 4px
+}
+.red-small-circle {
+	width: 6px;
+	height: 6px;
+
+	background: #ff2056;
+	flex: none;
+	order: 0;
+	flex-grow: 0;
+	border-radius: 50%;
+}

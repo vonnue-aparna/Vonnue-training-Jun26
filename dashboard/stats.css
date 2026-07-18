@@ -1,0 +1,82 @@
+/* Stats section -TODO FIX NOT MIDDLE CUT*/
+#stats-counts-container {
+	display: grid;
+	/* justify-content: space-around; */
+	grid-template-areas:
+		"stat1 stat1"
+		"stat2 stat3";
+	gap: 16px;
+}
+
+.stat-box {
+	background-color: white;
+	padding: 12px 16px 12px 16px;
+	border: 1px solid #0f0f141f;
+	border-radius: 8px;
+	flex-grow: 1;
+}
+
+.stat-box > div {
+	font-family: "DM Mono", monospace;
+	font-size: 24px;
+}
+
+.stat-box > span {
+	font-family: "DM Sans", sans-serif;
+	font-size: 10px;
+}
+
+#completed {
+	color: #009966;
+}
+
+#pending {
+	color: #e17100;
+}
+
+.stat-box.total {
+	grid-area: stat1;
+}
+.stat-box.completed {
+	grid-area: stat2;
+}
+.stat-box.pending {
+	grid-area: stat3;
+}
+
+#stats-section {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+#add-task-button-container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+@media (min-width: 700px) {
+    #stats-counts-container {
+        /* justify-content: space-around; */
+        grid-template-areas:
+            "stat1 stat2 stat3";
+    }
+    #stats-section {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+    #add-task-button-container {
+        display: block;
+    }
+}
+
+@media (min-width: 1000px) {
+    #stats-counts-container {
+	    gap: 12px;
+    }
+    #add-task-button-container {
+        display: block;
+    }
+}

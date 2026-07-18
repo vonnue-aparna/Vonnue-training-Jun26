@@ -1,0 +1,48 @@
+.primary-button {
+    background-color: black;
+    color: white;
+    padding: 16px;
+    border-radius: 8px  ;
+    font-family: "DM Sans", sans-serif;
+    /* font-size fix tolerance */
+    font-size: 16px;
+    font-weight: 600;
+    font-style: semibold;
+
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    
+}
+
+.complete-task-button {
+    background-color: #EBE6DE;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-radius: 6px;
+    border: none;
+}
+
+.complete-task-button.completed {
+    background-color: #D0FAE5;
+    color: #009966;
+}
+
+.delete-task-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+}
+
+#close-new-task-modal-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: #EBE6DE;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: cen;
+}

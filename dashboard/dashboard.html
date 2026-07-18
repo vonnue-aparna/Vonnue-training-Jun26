@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="../common/button.css" />
+		<link rel="stylesheet" href="../common/common.css" />
+		<link rel="stylesheet" href="header.css" />
+		<link rel="stylesheet" href="new-task-modal.css" />
+		<link rel="stylesheet" href="stats.css" />
+		<link rel="stylesheet" href="task-card.css" />
+		<link rel="stylesheet" href="task-section.css" />
+		<!-- <script src="../common/Task.js"></script> -->
+		<script src="script.js" type="module" defer></script>
+		<title>Task Manager</title>
+	</head>
+	<body>
+		<header id="top-header">
+			<h1 id="top-heading">Task Manager</h1>
+			<span id="small-top-heading">Organize your work efficiently</span>
+		</header>
+		<main>
+			<section id="stats-section">
+				<div id="stats-counts-container">
+					<div class="stat-box total">
+						<div id="total">5</div>
+						<span>TOTAL</span>
+					</div>
+
+					<div class="stat-box completed">
+						<div id="completed">2</div>
+						<span>COMPLETED</span>
+					</div>
+
+					<div class="stat-box pending">
+						<div id="pending">4</div>
+						<span>PENDING</span>
+					</div>
+				</div>
+				<div id="add-task-button-container">
+					<button id="add-task-button" class="primary-button">
+						<svg
+							width="20"
+							height="20"
+							viewBox="0 0 20 20"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M4.16602 9.99999H15.834M10 4.16599V15.834"
+								stroke="white"
+								stroke-width="2"
+								stroke-linecap="round"
+							/>
+						</svg>
+						Add Task
+					</button>
+				</div>
+			</section>
+
+			<section id="your-tasks-section">
+				<div id="your-tasks-top-heading">
+					<h2>Your Tasks</h2>
+					<span id="tasks-count">1 tasks</span>
+				</div>
+				<div id="tasks-cards-container">
+					<!-- SAMPLE TEMPLATE -->
+                    
+					<!-- <div class="task-card">
+						<div class="task-card-top">
+							<span class="task-name-heading">Buy Laptop today</span>
+							<div class="task-priority">
+								<div class="red-small-circle"></div>
+								High
+							</div>
+						</div>
+						<div class="task-card-detail-container">
+							<span class="task-card-detail-heading task-card-assignee-heading"
+								>ASSIGNED</span
+							>
+							<span class="task-card-detail-value task-card-assignee-value"
+								>Akshay</span
+							>
+
+							<span class="task-card-detail-heading task-card-due-heading"
+								>DUE</span
+							>
+							<span class="task-card-detail-value task-card-due-value"
+								>2026-05-07</span
+							>
+
+							<span class="task-card-detail-heading task-card-status-heading"
+								>STATUS</span
+							>
+
+							<span class="task-card-detail-value task-card-status-value"
+								>Pending</span
+							>
+						</div>
+						<div class="task-card-bottom">
+							<button class="complete-task-button">
+								<svg
+									width="10"
+									height="10"
+									viewBox="0 0 10 10"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M5 0.5C7.48528 0.5 9.5 2.51472 9.5 5C9.5 7.48528 7.48528 9.5 5 9.5C2.51472 9.5 0.5 7.48528 0.5 5C0.5 2.51472 2.51472 0.5 5 0.5Z"
+										stroke="#1A1A1A"
+										stroke-linecap="round"
+									/>
+								</svg>
+								Complete
+							</button>
+							<div class="delete-task-button">
+								<svg
+									width="12"
+									height="12"
+									viewBox="0 0 12 12"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M1.5 3H10.5"
+										stroke="#7A7060"
+										stroke-linecap="round"
+									/>
+									<path
+										d="M9.49951 3V10C9.49951 10.5 8.99951 11 8.49951 11H3.49951C2.99951 11 2.49951 10.5 2.49951 10V3"
+										stroke="#7A7060"
+										stroke-linecap="round"
+									/>
+									<path
+										d="M3.99951 2.99957V1.99957C3.99951 1.49957 4.49951 0.999573 4.99951 0.999573H6.99951C7.49951 0.999573 7.99951 1.49957 7.99951 1.99957V2.99957"
+										stroke="#7A7060"
+										stroke-linecap="round"
+									/>
+									<path
+										d="M5.00049 5.49957V8.49957"
+										stroke="#7A7060"
+										stroke-linecap="round"
+									/>
+									<path
+										d="M6.99951 5.49957V8.49957"
+										stroke="#7A7060"
+										stroke-linecap="round"
+									/>
+								</svg>
+							</div>
+						</div>
+					</div> -->
+				</div>
+			</section>
+
+			<!-- Modal -->
+			<section id="new-task-modal-container">
+				<div id="new-task-modal-overlay"></div>
+				<div id="new-task-form">
+					<div id="new-task-top">
+						<h3>New Task</h3>
+						<button id="close-new-task-modal-button" type="button">
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 16 16"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M12 4L4 12M4 4L12 12"
+									stroke="#1A1A1A"
+									stroke-width="2"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</button>
+					</div>
+
+					<span>All fields are required</span>
+
+					<form id="new-task-form-inputs">
+						<div class="form-label-input-container">
+							<label for="task-name">TASK NAME</label>
+							<input id="task-name" placeholder="e.g. Create Login Page" />
+						</div>
+
+						<div class="form-label-input-container">
+							<label for="priority">PRIORITY</label>
+							<!-- todo set priorit default medum -->
+							<select id="priority">
+								<option>Low</option>
+								<option>Medium</option>
+								<option>High</option>
+							</select>
+						</div>
+
+						<div class="form-label-input-container">
+							<label for="assignee">ASSIGNEE</label>
+							<input id="assignee" type="text" placeholder="e.g. Rahul" />
+						</div>
+
+						<div class="form-label-input-container">
+							<label for="due-date">DUE DATE</label>
+							<input id="due-date" type="date" />
+						</div>
+
+						<button
+							id="add-task-form-submit-button"
+							class="primary-button"
+							type="submit"
+						>
+							<svg
+								width="18"
+								height="18"
+								viewBox="0 0 18 18"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M3.74951 9.00011H14.2507M9.00011 3.74951V14.2507"
+									stroke="white"
+									stroke-width="2"
+									stroke-linecap="round"
+								/>
+							</svg>
+							Add Task +
+						</button>
+					</form>
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
