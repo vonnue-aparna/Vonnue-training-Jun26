@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Allocator Web App</title>
+    <link rel="stylesheet" href="css/task-allocator.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&"
+    />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <h1 class="header-text">Task Manager</h1>
+    <p class="header-tagline">Organize your work efficiently</p>
+    <main>
+      <div class="info-cards">
+        <div class="info-card total">
+          <p class="number total-number">4</p>
+          <p class="info-text total-text">TOTAL</p>
+        </div>
+        <div class="info-card completed">
+          <p class="number completed-number">1</p>
+          <p class="info-text completed-text">COMPLETED</p>
+        </div>
+        <div class="info-card pending">
+          <p class="number pending-number">3</p>
+          <p class="info-text pending-text">PENDING</p>
+        </div>
+      </div>
+      <button id="addTaskBtn">Add task +</button>
+      <section class="tasks-section">
+        <h2>Your Tasks</h2>
+        <div class="tasks-grid">
+          <div class="task-card">
+            <div class="task-header">
+              <h3 class="task-name">Create Login Page</h3>
+              <div class="priority high">
+                <span class="priority-dot-icon"></span>
+                <p class="priority-text">High</p>
+              </div>
+            </div>
+            <div class="task-body">
+              <p>ASSIGNED <span class="assigned">Rahul</span></p>
+              <p>DUE <span class="due">25-Aug-2026</span></p>
+              <p>STATUS <span class="status pending">Pending</span></p>
+            </div>
+            <hr />
+            <div class="task-footer">
+              <button id="completeBtn">Complete</button>
+              <button id="deleteBtn">
+                <span class="material-symbols-outlined"> delete </span>
+              </button>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <h3 class="task-name">Design Layout</h3>
+              <div class="priority medium">
+                <span class="priority-dot-icon"></span>
+                <p class="priority-text">Medium</p>
+              </div>
+            </div>
+            <div class="task-body">
+              <p>ASSIGNED <span class="assigned">Priya</span></p>
+              <p>DUE <span class="due">25-Aug-2026</span></p>
+              <p>STATUS <span class="status completed">completed</span></p>
+            </div>
+            <hr />
+            <div class="task-footer">
+              <button id="completeBtn" class="completed">Completed</button>
+              <button id="deleteBtn">
+                <span class="material-symbols-outlined"> delete </span>
+              </button>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <h3 class="task-name">API Integration</h3>
+              <div class="priority high">
+                <span class="priority-dot-icon"></span>
+                <p class="priority-text">High</p>
+              </div>
+            </div>
+            <div class="task-body">
+              <p>ASSIGNED <span class="assigned">Arjun</span></p>
+              <p>DUE <span class="due">25-Aug-2026</span></p>
+              <p>STATUS <span class="status pending">Pending</span></p>
+            </div>
+            <hr />
+            <div class="task-footer">
+              <button id="completeBtn">Complete</button>
+              <button id="deleteBtn">
+                <span class="material-symbols-outlined"> delete </span>
+              </button>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <h3 class="task-name">Write Unit test</h3>
+              <div class="priority low">
+                <span class="priority-dot-icon"></span>
+                <p class="priority-text">Low</p>
+              </div>
+            </div>
+            <div class="task-body">
+              <p>ASSIGNED <span class="assigned">Sneha</span></p>
+              <p>DUE <span class="due">25-Aug-2026</span></p>
+              <p>STATUS <span class="status pending">Pending</span></p>
+            </div>
+            <hr />
+            <div class="task-footer">
+              <button id="completeBtn">Complete</button>
+              <button id="deleteBtn">
+                <span class="material-symbols-outlined"> delete </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="addTaskOverlay">
+        <div class="overlay-header">
+          <h3>New Task</h3>
+          <button id="closeBtn">x</button>
+        </div>
+        <p>All fields are required</p>
+        <form>
+          <div class="row-1">
+            <div class="field">
+              <label for="task-name">TASK NAME</label>
+              <input
+                type="text"
+                id="taskName"
+                name="taskName"
+                placeholder="e.g. Create Login Page"
+              />
+              <span class="error-message"></span>
+            </div>
+            <div class="field">
+              <label for="priority">PRIORITY</label>
+              <select name="priority" id="priority" required>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+              <span class="error-message"></span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="assignee">ASSIGNEE</label>
+              <input
+                type="text"
+                name="assignee"
+                id="assignee"
+                placeholder="e.g.Rahul"
+              />
+              <span class="error-message"></span>
+            </div>
+            <div class="field">
+              <label for="due-date">DUE DATE </label>
+              <input type="date" name="dueDate" id="dueDate" />
+            </div>
+            <span class="error-message"></span>
+          </div>
+          <button id="formAddTaskBtn">Add Task +</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
