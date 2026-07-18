@@ -1,0 +1,59 @@
+.model-open-container {
+  background-color: white;
+  box-shadow: 0 12px 28px #0000001a;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 24px;
+  display: none;
+  width: 500px;
+
+  gap: 16px;
+  flex-direction: column;
+  color: #7a7060;
+}
+
+.open-model {
+  display: flex;
+}
+
+.model-open-tilte-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.model-open-tilte-container h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+#adding-task-btn {
+  margin-top: 10px;
+  justify-self: flex-end;
+}
+
+.form-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-container-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input,
+select {
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 10px 32px;
+}
+
+select {
+  background-color: white;
+}

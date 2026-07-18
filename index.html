@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Building a task manager" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="hero-section.css" />
+    <link rel="stylesheet" href="open-model.css" />
+    <script src="index.js" defer></script>
+    <title>Task Manager</title>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 class="headline">Task Manager</h1>
+        <p class="header-desc">Organize your work efficiently</p>
+      </div>
+      <div class="tasks-scheduled-container">
+        <div class="task-scheduled">
+          <h2 class="task-numeric black">4</h2>
+          <div class="task-numeric-desc">TOTAL</div>
+        </div>
+        <div class="task-scheduled">
+          <h2 class="task-numeric green">1</h2>
+          <div class="task-numeric-desc">COMPLETED</div>
+        </div>
+        <div class="task-scheduled">
+          <h2 class="task-numeric orange">3</h2>
+          <div class="task-numeric-desc">PENDING</div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero-section">
+        <div class="hero-section-container">
+          <button class="add-task" id="modal-open-btn">
+            Add Task<svg
+              width="13"
+              height="13"
+              viewBox="0 0 13 13"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2.70831 6.5H10.2916"
+                stroke="white"
+                stroke-width="1.08333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6.5 2.70834V10.2917"
+                stroke="white"
+                stroke-width="1.08333"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div>
+            <div class="hero-section-header-container">
+              <h2>Your Tasks</h2>
+              <span>4 tasks</span>
+            </div>
+            <div class="tasks-grid-container">
+              <div class="grid-task">
+                <div class="task-title-container">
+                  <h3>Create Login</h3>
+                  <span>High</span>
+                </div>
+                <div class="task-desc-container">
+                  <div>
+                    <div>ASSIGNED</div>
+                    <div>Due</div>
+                    <div>STATUS</div>
+                  </div>
+                  <div class="assigning">
+                    <div class="assigned-name">Sneha</div>
+                    <div class="assigned-date">25-Aug-2026</div>
+                    <div class="assigned-status">Pending</div>
+                  </div>
+                </div>
+                <div class="complete-btn-container">
+                  <button class="complete-btn">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_936)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_936">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <span>Complete</span>
+                  </button>
+
+                  <div class="delete-btn">
+                    <span hidden>Delete</span>
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 28 28"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M9.5 11H18.5"
+                        stroke="#7A7060"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M17.5 11V18C17.5 18.5 17 19 16.5 19H11.5C11 19 10.5 18.5 10.5 18V11"
+                        stroke="#7A7060"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 11V10C12 9.5 12.5 9 13 9H15C15.5 9 16 9.5 16 10V11"
+                        stroke="#7A7060"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M13 13.5V16.5"
+                        stroke="#7A7060"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M15 13.5V16.5"
+                        stroke="#7A7060"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="model-open-container" id="model-open-ctn">
+      <div class="model-open-tilte-container">
+        <h3>New Task</h3>
+        <div id="close-model">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 4L4 12M4 4L12 12"
+              stroke="#7A7060"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+      <div>All fields are required</div>
+      <form id="form">
+        <div class="form-container">
+          <div class="form-container-section">
+            <label for="task-name">TASK NAME</label>
+            <input
+              placeholder="e.g. Create Login Page"
+              type="text"
+              id="task-name"
+            />
+            <div></div>
+            <label for="task-assignee">ASSIGNEE</label>
+            <input placeholder="e.g. Rahul" type="text" id="task-assignee" />
+            <div></div>
+          </div>
+          <div class="form-container-section">
+            
+              <label for="task-priority">PRIORITY</label>
+              <select name="task-priority" id="task-priority">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            <label for="task-due">DUE DATE</label>
+            <input type="date" name="task-due" id="task-due" />
+            <div></div>
+          </div>
+        </div>
+        <button class="add-task" id="adding-task-btn" type="submit">
+          Add Task<svg
+            width="13"
+            height="13"
+            viewBox="0 0 13 13"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2.70831 6.5H10.2916"
+              stroke="white"
+              stroke-width="1.08333"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M6.5 2.70834V10.2917"
+              stroke="white"
+              stroke-width="1.08333"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </body>
+</html>

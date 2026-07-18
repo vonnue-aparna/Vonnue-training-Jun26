@@ -1,0 +1,133 @@
+@import url(./base.css);
+.add-task {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 11.5px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-family: "DM Sans", sans-serif;
+  gap: 8px;
+  width: fit-content;
+}
+
+.hero-section {
+  margin-top: 32px;
+}
+
+.hero-section-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero-section-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-section-header-container h2 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.hero-section-header-container span {
+  color: #7a7060;
+  font-family: "DM Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.tasks-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  row-gap: 12px;
+  column-gap: 27.5px;
+  padding-top: 12px;
+}
+
+.grid-task {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #0f0f141f;
+}
+.task-title-container {
+  display: flex;
+  justify-content: space-between;
+}
+.task-title-container h3 {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19.25px;
+}
+.task-title-container span {
+  padding: 2px 8px;
+  border: 1px solid #ffccd3;
+  border-radius: 99px;
+}
+
+.task-desc-container {
+  display: flex;
+
+  gap: 8px;
+  font-family: "DM Sans", sans-serif;
+  color: #7a7060;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.assigning {
+  font-family: "DM Mono", monospace;
+  font-size: 14px;
+  font-weight: 500px;
+  line-height: 16px;
+}
+
+.assigned-name {
+  color: #1a1a1a;
+}
+
+.complete-btn-container {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #0f0f141f;
+}
+
+.complete-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 50px;
+  border: none;
+  background-color: #EBE6DE;
+  border-radius: 6px;
+}
+
+.complete-btn span {
+  font-size: 14px;
+  font-weight: 500px;
+  line-height: 16px;
+}
+
+.delete-btn  {
+  display: flex;
+  appearance: none;
+  border: none;
+  background-color: white;
+  cursor: pointer;
+}
+
