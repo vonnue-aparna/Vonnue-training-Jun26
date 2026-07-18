@@ -1,0 +1,203 @@
+/* task manager */
+.heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* align-items: center; */
+    padding: 40px 32px 32px 32px;
+    gap: 12px;
+    width: 100%;
+}
+.heading h1 {
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 60px;
+    letter-spacing: -1.2px;
+}
+.heading p {
+    font-family: "DM Sans";
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: var(--p-color);
+}
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.stats-cards {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.card {
+    border-radius: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid #0f0f141f;
+    background-color: white;
+    flex-grow: 1;
+}
+
+.value {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    font-family: "DM Mono";
+}
+.completed {
+    color: #009966;
+}
+.pending {
+    color: #e17100;
+}
+.total {
+    color: #1a1a1a;
+}
+.stat-description {
+    font-family: "DM Sans";
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 12.5px;
+    letter-spacing: 1px;
+}
+
+.add {
+    border-radius: 6px;
+    padding: 0 16px;
+    gap: 8px;
+    height: 36px;
+    background-color: var(--btn-bg);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+/* task container */
+.tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.task-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.task {
+    width: 30%;
+    max-width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    height: 174px;
+}
+.sub-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sub-head-desc {
+    font-weight: 600;
+    font-family: "DM Sans";
+    font-size: 14px;
+    line-height: 20px;
+}
+#task-count-span {
+    display: flex;
+    align-items: center;
+    font-family: "DM Mono";
+    font-weight: 400;
+
+    size: 12px;
+    line-height: 1em;
+    color: #7a7060;
+}
+.task-head {
+    display: flex;
+    justify-content: space-between;
+}
+.task-head .task-title {
+    font-family: "DM Sans";
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19.25px;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.taskOperations {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.assigned,
+.due,
+.task-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.assigned-span,
+.due-span,
+.status-span {
+    width: 56px;
+    font-family: "DM Mono";
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    line-height: 13.33px;
+}
+
+.task-details div span:nth-child(2) {
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "DM Mono";
+}
+.due-date {
+    font-weight: 400 !important;
+}
+.taskOperations {
+    gap: 8px;
+    flex-grow: 1;
+    padding-top: 8px;
+    border-top: 1px solid #0f0f141f;
+}
+
+.completeBtn {
+    display: flex;
+    height: 28px;
+    flex-grow: 1;
+}
+.complete {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #ebe6de;
+}
+
+.task-status .status {
+    color: #e17100;
+}
+
+/* card template  */
+#hidden {
+    display: hidden;
+}

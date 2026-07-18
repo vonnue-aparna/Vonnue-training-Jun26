@@ -1,0 +1,68 @@
+/* task modal  */
+.task-modal {
+    display: none;
+    flex-direction: column;
+    width: 500px;
+    background-color: white;
+    z-index: 9;
+    position: fixed;
+    border-radius: 12px;
+    padding: 24px;
+    gap: 16px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+}
+.input-section {
+    display: flex;
+    gap: 16px;
+}
+.input-section div {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
+}
+.input-section div input,
+select {
+    width: 100%;
+    border: 1px solid #0f0f14;
+    padding: 0px 12px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: white;
+}
+.add-button-div {
+    display: flex;
+    justify-content: flex-end;
+}
+label {
+    font-family: "DM Mono";
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 13/33px;
+    color: #7a7060;
+}
+.notes {
+    color: #7a7060;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+}
+#hidden {
+    display: none;
+}
+
+.error {
+    color: red;
+    font-family: "DM Sans";
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+}
