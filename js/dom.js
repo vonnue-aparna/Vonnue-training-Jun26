@@ -7,45 +7,14 @@ const overlayContainer = document.getElementById("overlayContainer");
 const taskTableNumberOfTasks = document.getElementById(
   "taskTableNumberOfTasks",
 );
-const error = document.querySelectorAll("error");
-
-// <div class="taskCard">
-//   <div class="taskCardTitleContainer">
-//     <div class="taskCardTitle">Title</div>
-//     <div class="taskCardPriority">
-//       <div class="priorityColordCircle"></div>
-//       <div class="priority">Low</div>
-//     </div>
-//   </div>
-
-//   <div class="taskCardDetails">
-//     <div class="taskCardAssigned">
-//       <span class="gray">ASSIGNED</span>abcd
-//     </div>
-//     <div class="taskCardDue">
-//       <span class="gray">DUE</span>
-//       <span class="gray2"></span>
-//     </div>
-//     <div class="taskCardStatus">
-//       <span class="gray">STATUS</span>
-//       <span class="pendingInfo">abcd</span>
-//     </div>
-//   </div>
-
-//   <div class="taskCardEvents">
-//     <button class="taskCardCompletedButton">
-//       <img src="./Assets/completedBlack.svg" alt="completed" />
-//       Complete
-//     </button>
-//     <button class="taskCardDeleteButton">
-//       <img src="./Assets/delete.svg" alt="delete" />
-//     </button>
-//   </div>
-// </div>;
+const nameError = document.getElementById("nameError");
+const priorityError = document.getElementById("priorityError");
+const assigneeError = document.getElementById("assigneeError");
+const dateError = document.getElementById("dateError");
 
 //DOM Content manipulation
 
-function createTaskCard(priorityContent, AssignedPerson, date, stat) {
+function createTaskCard(title, p, AssignedPerson, date, stat) {
   const taskCard = document.createElement("div");
   taskCard.className = "taskCard";
   taskCard.id = "taskCard";
@@ -53,7 +22,7 @@ function createTaskCard(priorityContent, AssignedPerson, date, stat) {
   taskCardTitleContainer.className = "taskCardTitleContainer";
   const taskCardTitle = document.createElement("div");
   taskCardTitle.className = "taskCardTitle";
-  taskCardTitle.innerHTML = "Title";
+  taskCardTitle.innerHTML = `${title}`;
   taskCardTitleContainer.appendChild(taskCardTitle);
   const taskCardPriority = document.createElement("div");
   taskCardPriority.className = "taskCardPriority";
@@ -62,7 +31,20 @@ function createTaskCard(priorityContent, AssignedPerson, date, stat) {
   taskCardPriority.appendChild(priorityColordCircle);
   const priority = document.createElement("div");
   priority.className = "priority";
-  priority.innerHTML = `${priorityContent}`;
+  if (p == "medium") {
+    taskCardPriority.style.width = "70px";
+    priorityColordCircle.style.background = "#e17100";
+    taskCardPriority.style.border = "1px solid #FAE8A2";
+    taskCardPriority.style.background = "#FBF7E9";
+    priority.style.color = "#CC7D45";
+  } else if (p == "high") {
+    taskCardPriority.style.width = "52px";
+    priority.style.color = "#CE1E4D";
+    taskCardPriority.style.background = "#FFF1F2";
+    taskCardPriority.style.border = "1px solid #FFD3D9";
+    priorityColordCircle.style.background = "red";
+  }
+  priority.innerHTML = `${p}`;
   taskCardPriority.appendChild(priority);
   taskCardTitleContainer.appendChild(taskCardPriority);
   taskCard.appendChild(taskCardTitleContainer);
@@ -95,6 +77,8 @@ function createTaskCard(priorityContent, AssignedPerson, date, stat) {
   taskCardEvents.appendChild(taskCardDeleteButton);
   taskCard.appendChild(taskCardEvents);
   taskContainer.appendChild(taskCard);
+
+  dashbordCounts();
 }
 
 //onclick functions
@@ -129,8 +113,24 @@ function dashbordCounts() {
 }
 
 function checkempty(text) {
-  if (text == "") {
-    error.forEach((err) => (err.style.display = "block"));
+  if (text.value == "") {
+    switch (text.id) {
+      case "taskName": {
+        nameError.classList.add("errorShow");
+        throw new Error("Field empty");
+      }
+      case "taskAssignee": {
+        assigneeError.classList.add("errorShow");
+        throw new Error("Field empty");
+      }
+    }
+  }
+}
+
+function checkDate(item) {
+  if (item.value < new Date().toISOString().split("T")[0]) {
+    item.classList.add("error");
+    throw new Error("cannot enter a past date");
   }
 }
 
@@ -141,24 +141,39 @@ function submit() {
   const taskAssignee = document.getElementById("taskAssignee");
   const Due = document.getElementById("Due");
 
-  checkempty(taskName.textContent);
-  checkempty(taskPriority.textContent);
-  checkempty(taskAssignee.textContent);
-  checkempty(Due.textContent);
-  createTaskCard(
-    taskName.textContent,
-    taskPriority.textContent,
-    taskAssignee.textContent,
-    Due.textContent,
-  );
+  try {
+    checkempty(taskName);
+    checkempty(taskAssignee);
+    checkDate(Due);
+    createTaskCard(
+      taskName.value,
+      taskPriority.value,
+      taskAssignee.value,
+      Due.value,
+      "Pending",
+    );
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 //Event Listeners
 window.addEventListener("load", () => {
-  createTaskCard("Asd", "gsr", "rger", "Completed");
+  createTaskCard("Asd", "gsr", "rger", "Completed", "Pending");
   dashbordCounts();
 });
 
-taskCard.addEventListener("click", (e) => {
-  console.log(e.target.closest("button"));
+taskContainer.addEventListener("click", (e) => {
+  if (e.target.closest("button").className == "taskCardDeleteButton") {
+    taskContainer.removeChild(e.target.parentNode.parentNode);
+    dashbordCounts();
+  } else if (
+    e.target.closest("button").className == "taskCardCompletedButton"
+  ) {
+    e.target.parentNode.parentNode.classList.add("completed");
+    e.target.classList.add("completedButton");
+    e.target.parentNode.parentNode.childNodes[1].childNodes[2].childNodes[1].textContent =
+      "Completed";
+    dashbordCounts();
+  }
 });

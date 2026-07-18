@@ -68,6 +68,7 @@ main {
 .taskContainer {
   display: grid;
   width: 832px;
+  gap: 8px;
   height: 387px;
   grid-template-columns: repeat(3, 1fr);
   padding-top: 12px;
@@ -163,4 +164,77 @@ select {
   font-family: var(--font-subheading);
   font-size: 10px;
   font-weight: 500;
+}
+
+.errorShow {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .taskContainer {
+    width: 350px;
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .taskCard {
+    width: 350px;
+  }
+  .dashbord {
+    grid-template-columns: repeat(2, 1fr);
+    width: 350px;
+  }
+  #totalTasks {
+    grid-column: span 2;
+  }
+  .dashbordContainer {
+    justify-content: center;
+    align-items: center;
+  }
+  .taskTableTitle,
+  .addTask {
+    justify-content: center;
+    align-items: center;
+    width: 350px;
+    justify-content: space-between;
+  }
+  .addTask {
+    margin-top: 80px;
+    width: 350px;
+  }
+  .button {
+    width: 350px;
+  }
+  .overlayContainer {
+    left: 10%;
+  }
+}
+
+@media (min-width: 600px) {
+  .taskContainer {
+    width: 688px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .taskCard {
+    width: 336px;
+  }
+  .dashbord {
+    grid-template-columns: repeat(3, 1fr);
+    width: 688px;
+  }
+  .dashbordContainer {
+    justify-content: center;
+    align-items: center;
+  }
+  .taskTableTitle,
+  .addTask {
+    justify-content: center;
+    align-items: center;
+    width: 688px;
+    justify-content: space-between;
+  }
+  .addTask {
+    width: 688px;
+  }
+  .overlayContainer {
+    left: 10%;
+  }
 }

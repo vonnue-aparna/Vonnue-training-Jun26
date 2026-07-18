@@ -250,3 +250,13 @@
 .pendingInfo {
   color: var(--color-green);
 }
+
+.completed {
+  border: 1px solid green;
+  opacity: 0.4;
+}
+
+.completedButton {
+  background-color: #daf6e5;
+  color: #49b28d;
+}

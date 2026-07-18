@@ -72,7 +72,7 @@
         <div class="createTask">
           <label for="taskName">TASK NAME</label>
           <input type="text" id="taskName" />
-          <span class="error" id="err"></span>
+          <span class="error" id="nameError">field cannot be empty</span>
         </div>
 
         <div class="createTask">
@@ -82,20 +82,20 @@
             <option value="medium">Medium</option>
             <option value="high">High</option>
           </select>
-          <span class="error" id="err"></span>
+          <span class="error" id="priorityError">field cannot be empty</span>
         </div>
 
         <div class="createTask">
           <label for="taskAssignee">Assignee</label>
           <input type="text" id="taskAssignee" />
-          <span class="error" id="err"></span>
+          <span class="error" id="assigneeError">field cannot be empty</span>
         </div>
 
         <div class="createTask">
           <label for="Due">DUE</label>
           <input type="date" id="Due" />
+          <span class="error" id="dateError">Date should be in future.</span>
         </div>
-        <span class="error" id="err"></span>
       </div>
 
       <div class="addTaskButton" id="createTaskAddButton" onclick="submit()">
