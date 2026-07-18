@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Task Manager App" />
+    <title>Task Allocator Web App</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header id="header">
+      <div class="header-container">
+        <h1>Task Manager</h1>
+        <p>Organize your work efficiently</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="main-container">
+        <div class="value-container">
+          <div class="value-card" id="total-value">
+            <h2>4</h2>
+            <p>TOTAL</p>
+          </div>
+          <div class="value-card">
+            <h2>4</h2>
+            <p>COMPLETED</p>
+          </div>
+          <div class="value-card">
+            <h2>4</h2>
+            <p>PENDING</p>
+          </div>
+        </div>
+
+        <div class="add-task-row">
+          <button
+            id="hero-add-task-btn"
+            class="add-task-btn"
+            aria-label="Add task button"
+          >
+            <p>Add Task</p>
+            <span class="plus-icon">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 13 13"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.70831 6.5H10.2916"
+                  stroke="white"
+                  stroke-width="1.08333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6.5 2.70834V10.2917"
+                  stroke="white"
+                  stroke-width="1.08333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="cards-container">
+          <div class="cards-container-heading">
+            <h2>Your Tasks</h2>
+            <p>4 tasks</p>
+          </div>
+
+          <div class="cards-section">
+            <section class="task-card">
+              <div class="card-title">
+                <h3>Create Login Page</h3>
+                <span
+                  ><svg
+                    width="6"
+                    height="6"
+                    viewBox="0 0 6 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M0 3C0 1.34315 1.34315 0 3 0C4.65685 0 6 1.34315 6 3C6 4.65685 4.65685 6 3 6C1.34315 6 0 4.65685 0 3Z"
+                      fill="#FF2056"
+                    />
+                  </svg>
+                  <p>High</p>
+                </span>
+              </div>
+
+              <div class="card-content">
+                <ul>
+                  <li>
+                    <p class="title">ASSIGNED</p>
+                    <p class="content">Rahul</p>
+                  </li>
+                  <li>
+                    <p class="title">DUE</p>
+                    <p class="content">25-aug-2026</p>
+                  </li>
+                  <li>
+                    <p class="title">STATUS</p>
+                    <p class="content">Pending</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <button class="complete-btn" aria-label="complete button">
+                  <span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_828)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_828">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  Complete
+                </button>
+
+                <button class="delete-btn" aria-label="delete button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <section class="task-card">
+              <div class="card-title">
+                <h3>Create Login Page</h3>
+                <span
+                  ><svg
+                    width="6"
+                    height="6"
+                    viewBox="0 0 6 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M0 3C0 1.34315 1.34315 0 3 0C4.65685 0 6 1.34315 6 3C6 4.65685 4.65685 6 3 6C1.34315 6 0 4.65685 0 3Z"
+                      fill="#FF2056"
+                    />
+                  </svg>
+                  <p>High</p>
+                </span>
+              </div>
+
+              <div class="card-content">
+                <ul>
+                  <li>
+                    <p class="title">ASSIGNED</p>
+                    <p class="content">Rahul</p>
+                  </li>
+                  <li>
+                    <p class="title">DUE</p>
+                    <p class="content">25-aug-2026</p>
+                  </li>
+                  <li>
+                    <p class="title">STATUS</p>
+                    <p class="content">Pending</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <button class="complete-btn" aria-label="complete button">
+                  <span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_828)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_828">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  Complete
+                </button>
+
+                <button class="delete-btn" aria-label="delete button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <section class="task-card">
+              <div class="card-title">
+                <h3>Create Login Page</h3>
+                <span
+                  ><svg
+                    width="6"
+                    height="6"
+                    viewBox="0 0 6 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M0 3C0 1.34315 1.34315 0 3 0C4.65685 0 6 1.34315 6 3C6 4.65685 4.65685 6 3 6C1.34315 6 0 4.65685 0 3Z"
+                      fill="#FF2056"
+                    />
+                  </svg>
+                  <p>High</p>
+                </span>
+              </div>
+
+              <div class="card-content">
+                <ul>
+                  <li>
+                    <p class="title">ASSIGNED</p>
+                    <p class="content">Rahul</p>
+                  </li>
+                  <li>
+                    <p class="title">DUE</p>
+                    <p class="content">25-aug-2026</p>
+                  </li>
+                  <li>
+                    <p class="title">STATUS</p>
+                    <p class="content">Pending</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <button class="complete-btn" aria-label="complete button">
+                  <span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_828)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_828">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  Complete
+                </button>
+
+                <button class="delete-btn" aria-label="delete button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <section class="task-card">
+              <div class="card-title">
+                <h3>Create Login Page</h3>
+                <span
+                  ><svg
+                    width="6"
+                    height="6"
+                    viewBox="0 0 6 6"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M0 3C0 1.34315 1.34315 0 3 0C4.65685 0 6 1.34315 6 3C6 4.65685 4.65685 6 3 6C1.34315 6 0 4.65685 0 3Z"
+                      fill="#FF2056"
+                    />
+                  </svg>
+                  <p>High</p>
+                </span>
+              </div>
+
+              <div class="card-content">
+                <ul>
+                  <li>
+                    <p class="title">ASSIGNED</p>
+                    <p class="content">Rahul</p>
+                  </li>
+                  <li>
+                    <p class="title">DUE</p>
+                    <p class="content">25-aug-2026</p>
+                  </li>
+                  <li>
+                    <p class="title">STATUS</p>
+                    <p class="content">Pending</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-footer">
+                <button class="complete-btn" aria-label="complete button">
+                  <span>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_828)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_828">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  Complete
+                </button>
+
+                <button class="delete-btn" aria-label="delete button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer></footer>
+      </div>
+    </main>
+
+    <!-- ======== modal ======== -->
+    <section id="modal">
+      <div class="modal-header">
+        <p>New Task</p>
+        <button id="modal-close-btn">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 4L4 12M4 4L12 12"
+              stroke="#7A7060"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <p>All fields are required</p>
+
+      <form action="">
+        <div class="top-div form-div">
+          <section class="form-name">
+            <p>TASK NAME</p>
+            <input
+              type="text"
+              id="name"
+              placeholder="e.g. Create Login Page"
+              required
+            />
+          </section>
+
+          <section class="form-priority">
+            <p>PRIORITY</p>
+            <select name="priority" id="priority" required>
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </section>
+        </div>
+
+        <div class="bottom-div form-div">
+          <section class="form-assignee">
+            <p>ASSIGNEE</p>
+            <input
+              type="text"
+              id="assignee-name"
+              placeholder="e.g. Rahul"
+              required
+            />
+          </section>
+
+          <section class="form-date">
+            <p>DUE DATE</p>
+            <input type="date" name="date" id="date" required />
+          </section>
+        </div>
+
+        <div class="add-task-btn-container">
+          <button
+            id="modal-add-task"
+            class="add-task-btn"
+            aria-label="Add task button"
+          >
+            <p>Add Task</p>
+            <span class="plus-icon">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 13 13"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M2.70831 6.5H10.2916"
+                  stroke="white"
+                  stroke-width="1.08333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6.5 2.70834V10.2917"
+                  stroke="white"
+                  stroke-width="1.08333"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </section>
+    <script src="js/app.js"></script>
+  </body>
+</html>

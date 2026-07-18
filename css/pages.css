@@ -1,0 +1,305 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+.playfair-display-400 {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dm-sans {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dm-mono-regular {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dm-mono-medium {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* ---header--- */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+}
+
+#header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-container {
+  width: 896px;
+  max-width: 896px;
+  padding: 40px 32px 32px 32px;
+}
+
+#header > .header-container > h1 {
+  color: var(--text-color);
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 60px;
+}
+
+#header > .header-container > p {
+  color: var(--secondary-color);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* --------- main ---------- */
+
+#main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#main > .main-container {
+  width: 896px;
+  max-width: 896px;
+  padding: 0px 32px 40px 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+#main > .main-container > .value-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-content: center;
+}
+
+#main > .main-container > .value-container > .value-card {
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 12px 16px;
+  max-height: 73px;
+}
+
+#main > .main-container > .value-container > .value-card > h2 {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 32px;
+  font-size: 24px;
+  margin: 0;
+}
+
+#main > .main-container > .value-container > .value-card > p {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 10px;
+  margin: 0;
+}
+
+#main > .main-container > .add-task-row {
+  height: 48px;
+  align-content: center;
+}
+
+.add-task-btn {
+  height: 36px;
+  background-color: var(--text-color);
+  color: var(--white);
+  border-radius: 6px;
+  padding: 0px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.add-task-btn > p {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+.plus-icon {
+  max-height: 13px;
+  margin: 0;
+}
+
+/* ---- cards --------*/
+
+.cards-container > .cards-container-heading {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cards-container > .cards-container-heading > h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.cards-container > .cards-container-heading > p {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+.cards-container > .cards-section {
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cards-container > .cards-section > .task-card {
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.cards-container > .cards-section > .task-card > .card-title {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cards-container > .cards-section > .task-card > .card-title h3 {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.cards-container > .cards-section > .task-card > .card-title span {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ffccd3;
+  border-radius: 33554400px;
+  padding: 2px 8px;
+  align-items: center;
+  gap: 2px;
+}
+
+.cards-container > .cards-section > .task-card > .card-title span p {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.cards-container > .cards-section > .task-card > .card-content ul {
+  padding: 0;
+}
+
+.cards-container > .cards-section > .task-card > .card-content li {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.cards-container > .cards-section > .task-card > .card-content li > .title {
+  width: 56px;
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-size: 10px;
+  font-style: normal;
+  color: var(--secondary-color);
+  margin: 0;
+}
+
+.cards-container > .cards-section > .task-card > .card-content li > .content {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.cards-container > .cards-section > .task-card > .card-footer {
+  padding-top: 8px;
+  border-top: 1px solid #0f0f140f;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cards-container > .cards-section > .task-card > .card-footer > .complete-btn {
+  border-radius: 6px;
+  height: 28px;
+  border: none;
+  background-color: #ebe6de;
+  color: var(--text-color);
+  width: 100%;
+  margin-right: 8px;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cards-container > .cards-section > .task-card > .card-footer span {
+  align-items: center;
+}
+
+.cards-container > .cards-section > .task-card > .card-footer > .delete-btn {
+  border: none;
+  background-color: var(--white);
+}
+
+.main-container > footer {
+  height: 40px;
+}
+
+@media (max-width: 768px) {
+  body {
+    min-height: 1024px;
+  }
+
+  .cards-container > .cards-section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 425px) {
+  #main > .main-container > .value-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    grid-column-start: span 2;
+  }
+
+  .cards-container > .cards-section {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
+
+  #main > .main-container > .add-task-row > .add-task-btn {
+    height: 48px;
+    padding: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+}
