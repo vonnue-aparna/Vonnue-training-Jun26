@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Allocator Web App</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <script type="module" src="js/index.js"></script>
+  </head>
+  <body>
+    <div id="body-container">
+      <header>
+        <hgroup id="title-hgroup">
+          <h1>Task Manager</h1>
+          <p>Organize your work efficiently</p>
+        </hgroup>
+      </header>
+      <main>
+        <div id="overview">
+          <div class="card-style overview-card" id="overview--total">
+            <span class="overview-card--count">2</span>
+            <span class="overview-card--text">TOTAL</span>
+          </div>
+          <div class="card-style overview-card" id="overview--completed">
+            <span class="overview-card--count">1</span>
+            <span class="overview-card--text">COMPLETED</span>
+          </div>
+          <div class="card-style overview-card" id="overview--pending">
+            <span class="overview-card--count">1</span>
+            <span class="overview-card--text">PENDING</span>
+          </div>
+        </div>
+        <button
+          id="add-btn-open-modal"
+          class="add-btn"
+          type="button"
+          aria-controls="add-task-dialog"
+        >
+          <span class="add-btn--text">Add Task</span>
+          <span class="add-btn--icon"
+            ><img src="assets/plus-icon.svg" alt=""
+          /></span>
+        </button>
+        <section id="tasks-section">
+          <hgroup id="tasks-section--hgroup">
+            <h2>Your Tasks</h2>
+            <p>
+              <span id="tasks-count">2</span>
+              <span id="tasks-text">task</span>
+            </p>
+          </hgroup>
+          <ul class="tasks">
+            <li
+              class="card-style task task--status__pending task--priority__high"
+            >
+              <hgroup class="task--header">
+                <h3 class="task--title">Create Login Page</h3>
+                <p class="task--priority">
+                  <span class="task--priority--dot"></span>
+                  <span class="task--priority--text">High</span>
+                </p>
+              </hgroup>
+              <div class="task--details">
+                <div class="task--details--row task--assingee">
+                  <div class="task--details--row-header">ASSIGNED</div>
+                  <div class="task--details--row-body">Rahul</div>
+                </div>
+                <div class="task--details--row task--due">
+                  <div class="task--details--row-header">DUE</div>
+                  <div class="task--details--row-body">25-Aug-2026</div>
+                </div>
+                <div class="task--details--row task--status">
+                  <div class="task--details--row-header">STATUS</div>
+                  <div class="task--details--row-body">Pending</div>
+                </div>
+              </div>
+              <div class="task--footer">
+                <button class="task--complete-btn" type="button">
+                  <span class="task--complete-btn-icon">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_900)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_900">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <span class="task--complete-btn-text">Complete</span>
+                  </span>
+                </button>
+                <button class="task--delete-btn" type="button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </li>
+            <li
+              class="card-style task task--status__completed task--priority__medium"
+            >
+              <hgroup class="task--header">
+                <h3 class="task--title">Design Layout</h3>
+                <p class="task--priority">
+                  <span class="task--priority--dot"></span>
+                  <span class="task--priority--text">Medium</span>
+                </p>
+              </hgroup>
+              <div class="task--details">
+                <div class="task--details--row task--assingee">
+                  <div class="task--details--row-header">ASSIGNED</div>
+                  <div class="task--details--row-body">Priya</div>
+                </div>
+                <div class="task--details--row task--due">
+                  <div class="task--details--row-header">DUE</div>
+                  <div class="task--details--row-body">30-Jul-2026</div>
+                </div>
+                <div class="task--details--row task--status">
+                  <div class="task--details--row-header">STATUS</div>
+                  <div class="task--details--row-body">Completed</div>
+                </div>
+              </div>
+              <div class="task--footer">
+                <button class="task--complete-btn" type="button">
+                  <span class="task--complete-btn-icon">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <g clip-path="url(#clip0_2_900)">
+                        <path
+                          d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M4.5 6L5.5 7L7.5 5"
+                          stroke="#1A1A1A"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_2_900">
+                          <rect width="12" height="12" fill="white" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <span class="task--complete-btn-text">Completed</span>
+                  </span>
+                </button>
+                <button class="task--delete-btn" type="button">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1.5 3H10.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9.5 3V10C9.5 10.5 9 11 8.5 11H3.5C3 11 2.5 10.5 2.5 10V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 3V2C4 1.5 4.5 1 5 1H7C7.5 1 8 1.5 8 2V3"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7 5.5V8.5"
+                      stroke="#7A7060"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <dialog id="add-task-dialog">
+      <form class="card-style" id="add-task-form">
+        <div class="form-header">
+          <div class="form-header-heading">New Task</div>
+          <button class="add-task-dialog--close-btn" type="button">
+            <img src="assets/x-icon.svg" alt="" />
+          </button>
+        </div>
+        <p class="form-note">All fields are required</p>
+        <div class="form-field-container">
+          <div class="form--label-input-pair">
+            <label class="form--label" for="task-name">TASK NAME</label>
+            <input
+              class="form--input"
+              type="text"
+              name="task-name"
+              id="task-name"
+              placeholder="e.g. Create Login Page"
+            />
+          </div>
+          <div class="form--label-input-pair">
+            <label class="form--label" for="task-priority">PRIORITY</label>
+            <select class="form--input" name="task-priority" id="task-priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">hight</option>
+            </select>
+          </div>
+          <div class="form--label-input-pair">
+            <label class="form--label" for="task-assingee">ASSIGNEE</label>
+            <input
+              class="form--input"
+              type="text"
+              name="task-assingee"
+              id="task-assingee"
+              placeholder="e.g. e.g. Rahul"
+            />
+          </div>
+          <div class="form--label-input-pair">
+            <label class="form--label" for="task-due">DUE DATE</label>
+            <input
+              class="form--input"
+              type="date"
+              name="task-due"
+              id="task-due"
+              placeholder="e.g. e.g. Rahul"
+            />
+          </div>
+        </div>
+        <button
+          id="form--submit-btn"
+          class="add-btn"
+          type="submit"
+          aria-controls="add-task-dialog"
+        >
+          <span class="add-btn--text">Add Task</span>
+          <span class="add-btn--icon"
+            ><img src="assets/plus-icon.svg" alt=""
+          /></span>
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>

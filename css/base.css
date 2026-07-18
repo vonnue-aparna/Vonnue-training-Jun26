@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-clr: #f2ede6;
+  --primary-clr: #1a1a1a;
+  --secondary-clr: #7a7060;
+  --card-clr: #ffffff;
+  --card-border-top: 1px solid #0f0f141f;
+  --card-border-radius: 8px;
+  --text-completed: #009966;
+  --text-pending: #e17100;
+}
+
+body {
+  background-color: var(--bg-clr);
+  position: relative;
+}
+
+h1 {
+  color: var(--primary-clr);
+  font-family: "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 60px;
+  letter-spacing: -1.2px;
+}
+
+h2,
+h3 {
+  color: var(--primary-clr);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}

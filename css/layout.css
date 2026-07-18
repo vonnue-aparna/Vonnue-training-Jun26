@@ -1,0 +1,80 @@
+#body-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  width: 896px;
+  max-width: 896px;
+}
+
+#title-hgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 32px 32px 32px;
+}
+
+#title-hgroup h1 {
+  color: var(--primary-clr);
+}
+
+#title-hgroup p {
+  color: var(--secondary-clr);
+  font-family: "DM Sans", sans-serif;
+}
+
+main {
+  width: 896px;
+  max-width: 896px;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+#overview {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+#tasks-section {
+  display: flex;
+  flex-direction: column;
+}
+
+#tasks-section--hgroup {
+  display: flex;
+  justify-content: space-between;
+}
+
+#tasks-section--hgroup h2 {
+  line-height: 20px;
+}
+
+#tasks-section--hgroup p {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  line-height: 20px;
+  color: var(--secondary-clr);
+}
+
+@media screen and (width <= 768px) {
+  header,
+  main {
+    width: 688px;
+  }
+}
+
+@media screen and (width <= 425px) {
+  header,
+  main {
+    width: 350px;
+  }
+}
