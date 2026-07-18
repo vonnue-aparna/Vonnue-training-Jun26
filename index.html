@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tak MAnager</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="task.js"defer></script>
+</head>
+<body>
+    <div class="header">
+        <div class="content">
+            <div class="first-line"></div>
+            <div class="second-line">Task Manager</div>
+            <div class="third-line">organize your work efficiently</div>
+        </div>
+    </div>
+    <div class="main">
+            <div class="status">
+                <div class="total box">
+                    <div class="count">3</div>
+                    <div class="current-status">TOTAL</div>
+                </div>
+                <div class="pending box">
+                    <div class="count"></div>
+                    <div class="current-status">COMPLETED</div>
+                </div>
+                <div class="completed box">
+                    <div class="count"></div>
+                    <div class="current-status">PENDING</div>
+                </div>
+            </div>
+            <div id="add-task">
+                <div id="button">
+                    <div class="text-add">Add Task</div>
+                    <div><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.70831 6.5H10.2916" stroke="white" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 2.70834V10.2917" stroke="white" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    </div>
+                </div>
+            </div>
+            <div >
+                <p>Your tasks</p>
+                <div class="tasks"></div>
+            </div>
+            <div></div>
+    </div>
+    <div id="overlay">
+        <div class="overlay-heading">
+            <div class="newtask">New Task</div>
+            <div class="clsbtn"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="white"/>
+                    <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#0F0F14" stroke-opacity="0.121569"/>
+                    <path d="M20 12L12 20M12 12L20 20" stroke="#7A7060" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+            </div>
+        </div>
+        <p class="overlay-para">All fields are required</p>
+        <div>
+            <form class="form">
+                <div class="section">
+                    <div class="sub-section">
+                        <label for="name" class="label">TASK NAME</label>
+                        <input type="text" name="taskname" placeholder="eg.Create Login Page" id="name" required>
+                        <span id="name-error"></span>
+                    </div>
+                    <div class="sub-section">
+                        <label for="priority" class="label">PRIORITY</label>
+                        <select id="priority" required>
+                            <option >High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                        <span id="priority-error"></span>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="sub-section">
+                        <label for="assignee" class="label">ASSIGNEE</label>
+                        <input type="text" name="Assignee" placeholder="eg.Rahul" id="assignee" required>
+                        <span id="assignee-error"></span>
+                    </div>
+                    <div class="sub-section">
+                        <label for="date" class="label">Due Date</label>
+                        <input type="date" id="date">
+                        <span id="date-error"></span>
+                    </div>
+                </div>
+            <div class="submit">
+                <submit type="submit" class="sbtn">
+                    <div class="text-add">Add Task</div>
+                    <div><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.70831 6.5H10.2916" stroke="white" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 2.70834V10.2917" stroke="white" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </submit>
+                </div>
+                
+            </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
