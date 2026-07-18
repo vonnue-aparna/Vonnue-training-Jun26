@@ -1,0 +1,252 @@
+.dashbordContainer {
+  display: flex;
+  flex-direction: column;
+  width: 896px;
+  padding-right: 32px;
+  padding-left: 32px;
+  padding-bottom: 40px;
+  gap: 32px;
+  height: 703.5px;
+}
+
+.dashbord {
+  display: grid;
+  width: 832px;
+  height: 72.5px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.totalTasks {
+  display: flex;
+  flex-direction: column;
+  height: 73px;
+  background-color: var(--color-cards);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  padding: 12px 16px 12px 16px;
+  gap: 2px;
+}
+
+.taskStatus {
+  font-family: var(--font-subheading);
+  color: var(--color-subheading);
+  font-size: medium;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 12.5px;
+  letter-spacing: 1px;
+}
+
+.taskCountBlack,
+.taskCountGreen,
+.taskCountOrange {
+  color: black;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  font-style: medium;
+  font-family: var(--font-cardNumber);
+}
+
+.taskCountGreen {
+  color: var(--color-green);
+}
+
+.taskCountOrange {
+  color: var(--color-orange);
+}
+
+.addTask {
+  display: flex;
+  justify-content: flex-start;
+  width: 832px;
+  height: 48px;
+  align-items: center;
+}
+
+.button,
+.addTaskButton {
+  background-color: black;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-subheading);
+  font-weight: 500;
+  font-size: 12px;
+  width: 105px;
+  height: 36px;
+  gap: 8px;
+  border-radius: 6px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border: none;
+  line-height: 16px;
+  font-style: medium;
+}
+
+.taskTableTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 832px;
+}
+
+.taskTableMainTitle,
+.taskTableNumberOfTasks {
+  display: flex;
+  font-family: var(--font-subheading);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.taskTableNumberOfTasks {
+  font-family: var(--font-cardNumber);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-subheading);
+}
+
+.taskCard {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  height: 174px;
+  border-radius: 8px;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.taskCardTitleContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 235.33px;
+  height: 23px;
+}
+
+.taskCardTitle {
+  font-family: var(--font-subheading);
+  width: 178.33px;
+  color: black;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19.25px;
+}
+
+.taskCardPriority {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 8px 2px 8px;
+  gap: 4px;
+  background-color: #ecfdf5;
+  width: 49px;
+  height: 23px;
+  border-radius: 33554400px;
+  border: 1px solid #a4f4cf;
+}
+
+.priorityColordCircle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-green);
+}
+
+.priority {
+  font-family: var(--font-subheading);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 16.5px;
+  color: var(--color-green);
+}
+
+.taskCardDetails {
+  display: flex;
+  flex-direction: column;
+  width: 235.33px;
+  height: 56px;
+  justify-content: space-between;
+}
+
+.taskCardAssigned,
+.taskCardDue,
+.taskCardStatus,
+.pendingInfo {
+  display: flex;
+  font-family: var(--font-cardNumber);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  gap: 8px;
+  align-items: center;
+}
+
+.taskCardCompletedButtongray {
+  font-family: var(--font-cardNumber);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  line-height: 13.33px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  height: 14px;
+  width: 56px;
+}
+
+.taskCardEvents {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 253.33px;
+  height: 37px;
+  border-top: 1px solid var(--color-border);
+}
+
+.gray,
+.gray2 {
+  color: var(--color-subheading);
+  display: flex;
+  width: 56px;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.gray2 {
+  font-size: 12px;
+}
+
+.taskCardCompletedButton {
+  display: flex;
+  width: 199.33px;
+  justify-content: center;
+  align-items: center;
+  background: #ebe6de;
+  border-radius: 6px;
+  border: none;
+  height: 28px;
+  gap: 4px;
+  font-family: var(--font-subheading);
+  font-weight: 500;
+}
+
+.taskCardDeleteButton,
+.containerHeding {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background-color: #ebe6de;
+}
+
+.pendingInfo {
+  color: var(--color-green);
+}

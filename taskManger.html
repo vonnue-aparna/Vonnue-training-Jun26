@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manger</title>
+    <meta name="description" content="Task Manager application" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <script src="./js/main.js" defer></script>
+    <script src="./js/dom.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="headerContainer">
+        <div class="mainTitle">Task Manager</div>
+        <div class="subTitle">Organize your work efficiently</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="dashbordContainer">
+        <section class="dashbord">
+          <div class="totalTasks" id="totalTasks">
+            <div class="taskCountBlack" id="taskCountBlack">4</div>
+            <div class="taskStatus">TOTAL</div>
+          </div>
+          <div class="totalTasks">
+            <div class="taskCountGreen" id="completedTasks">3</div>
+            <div class="taskStatus">COMPLETED</div>
+          </div>
+          <div class="totalTasks">
+            <div class="taskCountOrange" id="pendingTasks">1</div>
+            <div class="taskStatus">PENDING</div>
+          </div>
+        </section>
+
+        <section class="addTask">
+          <button class="button" id="addTaskButton" onclick="addTask()">
+            Add Task <img src="./Assets/add.svg" alt="add" />
+          </button>
+        </section>
+
+        <section class="taskTable">
+          <div class="taskTableTitle">
+            <div class="taskTableMainTitle">Your Tasks</div>
+            <div class="taskTableNumberOfTasks" id="taskTableNumberOfTasks">
+              4 tasks
+            </div>
+          </div>
+
+          <div class="taskContainer" id="taskContainer"></div>
+        </section>
+      </div>
+    </main>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="overlayContainer" id="overlayContainer">
+      <div class="addTaskContainer" id="addTaskContainer">
+        <div class="addTaskContainerHeading">New Task</div>
+        <div
+          class="containerHeding"
+          id="containerCloseButton"
+          onclick="closeContainer()"
+        >
+          <img src="./Assets/Vector.svg" alt="add" />
+        </div>
+      </div>
+
+      <div class="warningText">All fields are required</div>
+
+      <div class="createTaskGrid" id="createTaskGrid">
+        <div class="createTask">
+          <label for="taskName">TASK NAME</label>
+          <input type="text" id="taskName" />
+          <span class="error" id="err"></span>
+        </div>
+
+        <div class="createTask">
+          <label for="taskPriority">PRIORITY</label>
+          <select name="priority" id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+          <span class="error" id="err"></span>
+        </div>
+
+        <div class="createTask">
+          <label for="taskAssignee">Assignee</label>
+          <input type="text" id="taskAssignee" />
+          <span class="error" id="err"></span>
+        </div>
+
+        <div class="createTask">
+          <label for="Due">DUE</label>
+          <input type="date" id="Due" />
+        </div>
+        <span class="error" id="err"></span>
+      </div>
+
+      <div class="addTaskButton" id="createTaskAddButton" onclick="submit()">
+        Add Task<img src="./Assets/add.svg" alt="add" />
+      </div>
+    </div>
+  </body>
+</html>
