@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/db/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName String
+  email String @unique
+  dateOfBirth DateTime
+  enrollmentDate DateTime
+  courses Course[]
+}
+
+model Course {
+  id          String       @id @default(uuid())
+  title       String
+  code        String        @unique
+  capacity    Int
+  students Student[]
+}
+
+model User{
+  id    String @id @default(uuid())
+  email String @unique
+  passwordHash String
+  createdAt DateTime
+}
