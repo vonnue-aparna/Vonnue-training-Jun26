@@ -14,7 +14,7 @@ export const TransactionIsolationLevelSchema = z.enum(['ReadUncommitted','ReadCo
 
 export const UserScalarFieldEnumSchema = z.enum(['id','email','passwordHash','createdAt']);
 
-export const StudentScalarFieldEnumSchema = z.enum(['id','firstName','lastName','email']);
+export const StudentScalarFieldEnumSchema = z.enum(['id','firstName','lastName','email','dateOfBirth','enrollmentDate']);
 
 export const CourseScalarFieldEnumSchema = z.enum(['id','title','code','capacity']);
 
@@ -47,6 +47,8 @@ export const StudentSchema = z.object({
   firstName: z.string(),
   lastName: z.string(),
   email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date(),
 })
 
 export type Student = z.infer<typeof StudentSchema>
@@ -86,6 +88,8 @@ export const StudentSelectSchema: z.ZodType<Prisma.StudentSelect> = z.object({
   firstName: z.boolean().optional(),
   lastName: z.boolean().optional(),
   email: z.boolean().optional(),
+  dateOfBirth: z.boolean().optional(),
+  enrollmentDate: z.boolean().optional(),
 }).strict()
 
 // COURSE
@@ -170,6 +174,8 @@ export const StudentWhereInputSchema: z.ZodType<Prisma.StudentWhereInput> = z.st
   firstName: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   lastName: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   email: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  dateOfBirth: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  enrollmentDate: z.union([ z.lazy(() => DateTimeFilterSchema), z.coerce.date() ]).optional(),
 });
 
 export const StudentOrderByWithRelationInputSchema: z.ZodType<Prisma.StudentOrderByWithRelationInput> = z.strictObject({
@@ -177,6 +183,8 @@ export const StudentOrderByWithRelationInputSchema: z.ZodType<Prisma.StudentOrde
   firstName: z.lazy(() => SortOrderSchema).optional(),
   lastName: z.lazy(() => SortOrderSchema).optional(),
   email: z.lazy(() => SortOrderSchema).optional(),
+  dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
+  enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
 });
 
 export const StudentWhereUniqueInputSchema: z.ZodType<Prisma.StudentWhereUniqueInput> = z.union([
@@ -199,6 +207,8 @@ export const StudentWhereUniqueInputSchema: z.ZodType<Prisma.StudentWhereUniqueI
   NOT: z.union([ z.lazy(() => StudentWhereInputSchema), z.lazy(() => StudentWhereInputSchema).array() ]).optional(),
   firstName: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   lastName: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  dateOfBirth: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  enrollmentDate: z.union([ z.lazy(() => DateTimeFilterSchema), z.coerce.date() ]).optional(),
 }));
 
 export const StudentOrderByWithAggregationInputSchema: z.ZodType<Prisma.StudentOrderByWithAggregationInput> = z.strictObject({
@@ -206,6 +216,8 @@ export const StudentOrderByWithAggregationInputSchema: z.ZodType<Prisma.StudentO
   firstName: z.lazy(() => SortOrderSchema).optional(),
   lastName: z.lazy(() => SortOrderSchema).optional(),
   email: z.lazy(() => SortOrderSchema).optional(),
+  dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
+  enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
   _count: z.lazy(() => StudentCountOrderByAggregateInputSchema).optional(),
   _max: z.lazy(() => StudentMaxOrderByAggregateInputSchema).optional(),
   _min: z.lazy(() => StudentMinOrderByAggregateInputSchema).optional(),
@@ -219,6 +231,8 @@ export const StudentScalarWhereWithAggregatesInputSchema: z.ZodType<Prisma.Stude
   firstName: z.union([ z.lazy(() => StringWithAggregatesFilterSchema), z.string() ]).optional(),
   lastName: z.union([ z.lazy(() => StringWithAggregatesFilterSchema), z.string() ]).optional(),
   email: z.union([ z.lazy(() => StringWithAggregatesFilterSchema), z.string() ]).optional(),
+  dateOfBirth: z.union([ z.lazy(() => StringWithAggregatesFilterSchema), z.string() ]).optional(),
+  enrollmentDate: z.union([ z.lazy(() => DateTimeWithAggregatesFilterSchema), z.coerce.date() ]).optional(),
 });
 
 export const CourseWhereInputSchema: z.ZodType<Prisma.CourseWhereInput> = z.strictObject({
@@ -336,6 +350,8 @@ export const StudentCreateInputSchema: z.ZodType<Prisma.StudentCreateInput> = z.
   firstName: z.string(),
   lastName: z.string(),
   email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date().optional(),
 });
 
 export const StudentUncheckedCreateInputSchema: z.ZodType<Prisma.StudentUncheckedCreateInput> = z.strictObject({
@@ -343,6 +359,8 @@ export const StudentUncheckedCreateInputSchema: z.ZodType<Prisma.StudentUnchecke
   firstName: z.string(),
   lastName: z.string(),
   email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date().optional(),
 });
 
 export const StudentUpdateInputSchema: z.ZodType<Prisma.StudentUpdateInput> = z.strictObject({
@@ -350,6 +368,8 @@ export const StudentUpdateInputSchema: z.ZodType<Prisma.StudentUpdateInput> = z.
   firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
 });
 
 export const StudentUncheckedUpdateInputSchema: z.ZodType<Prisma.StudentUncheckedUpdateInput> = z.strictObject({
@@ -357,6 +377,8 @@ export const StudentUncheckedUpdateInputSchema: z.ZodType<Prisma.StudentUnchecke
   firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
 });
 
 export const StudentCreateManyInputSchema: z.ZodType<Prisma.StudentCreateManyInput> = z.strictObject({
@@ -364,6 +386,8 @@ export const StudentCreateManyInputSchema: z.ZodType<Prisma.StudentCreateManyInp
   firstName: z.string(),
   lastName: z.string(),
   email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date().optional(),
 });
 
 export const StudentUpdateManyMutationInputSchema: z.ZodType<Prisma.StudentUpdateManyMutationInput> = z.strictObject({
@@ -371,6 +395,8 @@ export const StudentUpdateManyMutationInputSchema: z.ZodType<Prisma.StudentUpdat
   firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
 });
 
 export const StudentUncheckedUpdateManyInputSchema: z.ZodType<Prisma.StudentUncheckedUpdateManyInput> = z.strictObject({
@@ -378,6 +404,8 @@ export const StudentUncheckedUpdateManyInputSchema: z.ZodType<Prisma.StudentUnch
   firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
 });
 
 export const CourseCreateInputSchema: z.ZodType<Prisma.CourseCreateInput> = z.strictObject({
@@ -513,6 +541,8 @@ export const StudentCountOrderByAggregateInputSchema: z.ZodType<Prisma.StudentCo
   firstName: z.lazy(() => SortOrderSchema).optional(),
   lastName: z.lazy(() => SortOrderSchema).optional(),
   email: z.lazy(() => SortOrderSchema).optional(),
+  dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
+  enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
 });
 
 export const StudentMaxOrderByAggregateInputSchema: z.ZodType<Prisma.StudentMaxOrderByAggregateInput> = z.strictObject({
@@ -520,6 +550,8 @@ export const StudentMaxOrderByAggregateInputSchema: z.ZodType<Prisma.StudentMaxO
   firstName: z.lazy(() => SortOrderSchema).optional(),
   lastName: z.lazy(() => SortOrderSchema).optional(),
   email: z.lazy(() => SortOrderSchema).optional(),
+  dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
+  enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
 });
 
 export const StudentMinOrderByAggregateInputSchema: z.ZodType<Prisma.StudentMinOrderByAggregateInput> = z.strictObject({
@@ -527,6 +559,8 @@ export const StudentMinOrderByAggregateInputSchema: z.ZodType<Prisma.StudentMinO
   firstName: z.lazy(() => SortOrderSchema).optional(),
   lastName: z.lazy(() => SortOrderSchema).optional(),
   email: z.lazy(() => SortOrderSchema).optional(),
+  dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
+  enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
 });
 
 export const IntFilterSchema: z.ZodType<Prisma.IntFilter> = z.strictObject({

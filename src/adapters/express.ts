@@ -30,7 +30,7 @@ app.post('/student', async (req, res) => {
 // ERROR HANDLER
 // @ts-ignore
 app.use((err, req, res, next)=>{
-    console.log(err, res)
+    console.log("Error", err.message)
     res.status(500).json({
         message: err
     })
