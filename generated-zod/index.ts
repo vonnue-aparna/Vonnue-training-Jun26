@@ -96,6 +96,24 @@ export const UserSelectSchema: z.ZodType<Prisma.UserSelect> = z.object({
 // STUDENT
 //------------------------------------------------------
 
+export const StudentIncludeSchema: z.ZodType<Prisma.StudentInclude> = z.object({
+  enrollments: z.union([z.boolean(),z.lazy(() => EnrollmentFindManyArgsSchema)]).optional(),
+  _count: z.union([z.boolean(),z.lazy(() => StudentCountOutputTypeArgsSchema)]).optional(),
+}).strict();
+
+export const StudentArgsSchema: z.ZodType<Prisma.StudentDefaultArgs> = z.object({
+  select: z.lazy(() => StudentSelectSchema).optional(),
+  include: z.lazy(() => StudentIncludeSchema).optional(),
+}).strict();
+
+export const StudentCountOutputTypeArgsSchema: z.ZodType<Prisma.StudentCountOutputTypeDefaultArgs> = z.object({
+  select: z.lazy(() => StudentCountOutputTypeSelectSchema).nullish(),
+}).strict();
+
+export const StudentCountOutputTypeSelectSchema: z.ZodType<Prisma.StudentCountOutputTypeSelect> = z.object({
+  enrollments: z.boolean().optional(),
+}).strict();
+
 export const StudentSelectSchema: z.ZodType<Prisma.StudentSelect> = z.object({
   id: z.boolean().optional(),
   firstName: z.boolean().optional(),
@@ -103,24 +121,58 @@ export const StudentSelectSchema: z.ZodType<Prisma.StudentSelect> = z.object({
   email: z.boolean().optional(),
   dateOfBirth: z.boolean().optional(),
   enrollmentDate: z.boolean().optional(),
+  enrollments: z.union([z.boolean(),z.lazy(() => EnrollmentFindManyArgsSchema)]).optional(),
+  _count: z.union([z.boolean(),z.lazy(() => StudentCountOutputTypeArgsSchema)]).optional(),
 }).strict()
 
 // COURSE
 //------------------------------------------------------
+
+export const CourseIncludeSchema: z.ZodType<Prisma.CourseInclude> = z.object({
+  enrollments: z.union([z.boolean(),z.lazy(() => EnrollmentFindManyArgsSchema)]).optional(),
+  _count: z.union([z.boolean(),z.lazy(() => CourseCountOutputTypeArgsSchema)]).optional(),
+}).strict();
+
+export const CourseArgsSchema: z.ZodType<Prisma.CourseDefaultArgs> = z.object({
+  select: z.lazy(() => CourseSelectSchema).optional(),
+  include: z.lazy(() => CourseIncludeSchema).optional(),
+}).strict();
+
+export const CourseCountOutputTypeArgsSchema: z.ZodType<Prisma.CourseCountOutputTypeDefaultArgs> = z.object({
+  select: z.lazy(() => CourseCountOutputTypeSelectSchema).nullish(),
+}).strict();
+
+export const CourseCountOutputTypeSelectSchema: z.ZodType<Prisma.CourseCountOutputTypeSelect> = z.object({
+  enrollments: z.boolean().optional(),
+}).strict();
 
 export const CourseSelectSchema: z.ZodType<Prisma.CourseSelect> = z.object({
   id: z.boolean().optional(),
   title: z.boolean().optional(),
   code: z.boolean().optional(),
   capacity: z.boolean().optional(),
+  enrollments: z.union([z.boolean(),z.lazy(() => EnrollmentFindManyArgsSchema)]).optional(),
+  _count: z.union([z.boolean(),z.lazy(() => CourseCountOutputTypeArgsSchema)]).optional(),
 }).strict()
 
 // ENROLLMENT
 //------------------------------------------------------
 
+export const EnrollmentIncludeSchema: z.ZodType<Prisma.EnrollmentInclude> = z.object({
+  course: z.union([z.boolean(),z.lazy(() => CourseArgsSchema)]).optional(),
+  student: z.union([z.boolean(),z.lazy(() => StudentArgsSchema)]).optional(),
+}).strict();
+
+export const EnrollmentArgsSchema: z.ZodType<Prisma.EnrollmentDefaultArgs> = z.object({
+  select: z.lazy(() => EnrollmentSelectSchema).optional(),
+  include: z.lazy(() => EnrollmentIncludeSchema).optional(),
+}).strict();
+
 export const EnrollmentSelectSchema: z.ZodType<Prisma.EnrollmentSelect> = z.object({
   studentId: z.boolean().optional(),
   courseId: z.boolean().optional(),
+  course: z.union([z.boolean(),z.lazy(() => CourseArgsSchema)]).optional(),
+  student: z.union([z.boolean(),z.lazy(() => StudentArgsSchema)]).optional(),
 }).strict()
 
 
@@ -197,6 +249,7 @@ export const StudentWhereInputSchema: z.ZodType<Prisma.StudentWhereInput> = z.st
   email: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   dateOfBirth: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   enrollmentDate: z.union([ z.lazy(() => DateTimeFilterSchema), z.coerce.date() ]).optional(),
+  enrollments: z.lazy(() => EnrollmentListRelationFilterSchema).optional(),
 });
 
 export const StudentOrderByWithRelationInputSchema: z.ZodType<Prisma.StudentOrderByWithRelationInput> = z.strictObject({
@@ -206,6 +259,7 @@ export const StudentOrderByWithRelationInputSchema: z.ZodType<Prisma.StudentOrde
   email: z.lazy(() => SortOrderSchema).optional(),
   dateOfBirth: z.lazy(() => SortOrderSchema).optional(),
   enrollmentDate: z.lazy(() => SortOrderSchema).optional(),
+  enrollments: z.lazy(() => EnrollmentOrderByRelationAggregateInputSchema).optional(),
 });
 
 export const StudentWhereUniqueInputSchema: z.ZodType<Prisma.StudentWhereUniqueInput> = z.union([
@@ -230,6 +284,7 @@ export const StudentWhereUniqueInputSchema: z.ZodType<Prisma.StudentWhereUniqueI
   lastName: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   dateOfBirth: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   enrollmentDate: z.union([ z.lazy(() => DateTimeFilterSchema), z.coerce.date() ]).optional(),
+  enrollments: z.lazy(() => EnrollmentListRelationFilterSchema).optional(),
 }));
 
 export const StudentOrderByWithAggregationInputSchema: z.ZodType<Prisma.StudentOrderByWithAggregationInput> = z.strictObject({
@@ -264,6 +319,7 @@ export const CourseWhereInputSchema: z.ZodType<Prisma.CourseWhereInput> = z.stri
   title: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   code: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   capacity: z.union([ z.lazy(() => IntFilterSchema), z.number() ]).optional(),
+  enrollments: z.lazy(() => EnrollmentListRelationFilterSchema).optional(),
 });
 
 export const CourseOrderByWithRelationInputSchema: z.ZodType<Prisma.CourseOrderByWithRelationInput> = z.strictObject({
@@ -271,6 +327,7 @@ export const CourseOrderByWithRelationInputSchema: z.ZodType<Prisma.CourseOrderB
   title: z.lazy(() => SortOrderSchema).optional(),
   code: z.lazy(() => SortOrderSchema).optional(),
   capacity: z.lazy(() => SortOrderSchema).optional(),
+  enrollments: z.lazy(() => EnrollmentOrderByRelationAggregateInputSchema).optional(),
 });
 
 export const CourseWhereUniqueInputSchema: z.ZodType<Prisma.CourseWhereUniqueInput> = z.union([
@@ -293,6 +350,7 @@ export const CourseWhereUniqueInputSchema: z.ZodType<Prisma.CourseWhereUniqueInp
   NOT: z.union([ z.lazy(() => CourseWhereInputSchema), z.lazy(() => CourseWhereInputSchema).array() ]).optional(),
   title: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   capacity: z.union([ z.lazy(() => IntFilterSchema), z.number().int() ]).optional(),
+  enrollments: z.lazy(() => EnrollmentListRelationFilterSchema).optional(),
 }));
 
 export const CourseOrderByWithAggregationInputSchema: z.ZodType<Prisma.CourseOrderByWithAggregationInput> = z.strictObject({
@@ -323,11 +381,15 @@ export const EnrollmentWhereInputSchema: z.ZodType<Prisma.EnrollmentWhereInput> 
   NOT: z.union([ z.lazy(() => EnrollmentWhereInputSchema), z.lazy(() => EnrollmentWhereInputSchema).array() ]).optional(),
   studentId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   courseId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  course: z.union([ z.lazy(() => CourseScalarRelationFilterSchema), z.lazy(() => CourseWhereInputSchema) ]).optional(),
+  student: z.union([ z.lazy(() => StudentScalarRelationFilterSchema), z.lazy(() => StudentWhereInputSchema) ]).optional(),
 });
 
 export const EnrollmentOrderByWithRelationInputSchema: z.ZodType<Prisma.EnrollmentOrderByWithRelationInput> = z.strictObject({
   studentId: z.lazy(() => SortOrderSchema).optional(),
   courseId: z.lazy(() => SortOrderSchema).optional(),
+  course: z.lazy(() => CourseOrderByWithRelationInputSchema).optional(),
+  student: z.lazy(() => StudentOrderByWithRelationInputSchema).optional(),
 });
 
 export const EnrollmentWhereUniqueInputSchema: z.ZodType<Prisma.EnrollmentWhereUniqueInput> = z.object({
@@ -340,6 +402,8 @@ export const EnrollmentWhereUniqueInputSchema: z.ZodType<Prisma.EnrollmentWhereU
   NOT: z.union([ z.lazy(() => EnrollmentWhereInputSchema), z.lazy(() => EnrollmentWhereInputSchema).array() ]).optional(),
   studentId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
   courseId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  course: z.union([ z.lazy(() => CourseScalarRelationFilterSchema), z.lazy(() => CourseWhereInputSchema) ]).optional(),
+  student: z.union([ z.lazy(() => StudentScalarRelationFilterSchema), z.lazy(() => StudentWhereInputSchema) ]).optional(),
 }));
 
 export const EnrollmentOrderByWithAggregationInputSchema: z.ZodType<Prisma.EnrollmentOrderByWithAggregationInput> = z.strictObject({
@@ -414,6 +478,7 @@ export const StudentCreateInputSchema: z.ZodType<Prisma.StudentCreateInput> = z.
   email: z.string(),
   dateOfBirth: z.string(),
   enrollmentDate: z.coerce.date().optional(),
+  enrollments: z.lazy(() => EnrollmentCreateNestedManyWithoutStudentInputSchema).optional(),
 });
 
 export const StudentUncheckedCreateInputSchema: z.ZodType<Prisma.StudentUncheckedCreateInput> = z.strictObject({
@@ -423,6 +488,7 @@ export const StudentUncheckedCreateInputSchema: z.ZodType<Prisma.StudentUnchecke
   email: z.string(),
   dateOfBirth: z.string(),
   enrollmentDate: z.coerce.date().optional(),
+  enrollments: z.lazy(() => EnrollmentUncheckedCreateNestedManyWithoutStudentInputSchema).optional(),
 });
 
 export const StudentUpdateInputSchema: z.ZodType<Prisma.StudentUpdateInput> = z.strictObject({
@@ -432,6 +498,7 @@ export const StudentUpdateInputSchema: z.ZodType<Prisma.StudentUpdateInput> = z.
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollments: z.lazy(() => EnrollmentUpdateManyWithoutStudentNestedInputSchema).optional(),
 });
 
 export const StudentUncheckedUpdateInputSchema: z.ZodType<Prisma.StudentUncheckedUpdateInput> = z.strictObject({
@@ -441,6 +508,7 @@ export const StudentUncheckedUpdateInputSchema: z.ZodType<Prisma.StudentUnchecke
   email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollments: z.lazy(() => EnrollmentUncheckedUpdateManyWithoutStudentNestedInputSchema).optional(),
 });
 
 export const StudentCreateManyInputSchema: z.ZodType<Prisma.StudentCreateManyInput> = z.strictObject({
@@ -475,6 +543,7 @@ export const CourseCreateInputSchema: z.ZodType<Prisma.CourseCreateInput> = z.st
   title: z.string(),
   code: z.string(),
   capacity: z.number().int(),
+  enrollments: z.lazy(() => EnrollmentCreateNestedManyWithoutCourseInputSchema).optional(),
 });
 
 export const CourseUncheckedCreateInputSchema: z.ZodType<Prisma.CourseUncheckedCreateInput> = z.strictObject({
@@ -482,6 +551,7 @@ export const CourseUncheckedCreateInputSchema: z.ZodType<Prisma.CourseUncheckedC
   title: z.string(),
   code: z.string(),
   capacity: z.number().int(),
+  enrollments: z.lazy(() => EnrollmentUncheckedCreateNestedManyWithoutCourseInputSchema).optional(),
 });
 
 export const CourseUpdateInputSchema: z.ZodType<Prisma.CourseUpdateInput> = z.strictObject({
@@ -489,6 +559,7 @@ export const CourseUpdateInputSchema: z.ZodType<Prisma.CourseUpdateInput> = z.st
   title: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   code: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   capacity: z.union([ z.number().int(),z.lazy(() => IntFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollments: z.lazy(() => EnrollmentUpdateManyWithoutCourseNestedInputSchema).optional(),
 });
 
 export const CourseUncheckedUpdateInputSchema: z.ZodType<Prisma.CourseUncheckedUpdateInput> = z.strictObject({
@@ -496,6 +567,7 @@ export const CourseUncheckedUpdateInputSchema: z.ZodType<Prisma.CourseUncheckedU
   title: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   code: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
   capacity: z.union([ z.number().int(),z.lazy(() => IntFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollments: z.lazy(() => EnrollmentUncheckedUpdateManyWithoutCourseNestedInputSchema).optional(),
 });
 
 export const CourseCreateManyInputSchema: z.ZodType<Prisma.CourseCreateManyInput> = z.strictObject({
@@ -520,8 +592,8 @@ export const CourseUncheckedUpdateManyInputSchema: z.ZodType<Prisma.CourseUnchec
 });
 
 export const EnrollmentCreateInputSchema: z.ZodType<Prisma.EnrollmentCreateInput> = z.strictObject({
-  studentId: z.string(),
-  courseId: z.string(),
+  course: z.lazy(() => CourseCreateNestedOneWithoutEnrollmentsInputSchema),
+  student: z.lazy(() => StudentCreateNestedOneWithoutEnrollmentsInputSchema),
 });
 
 export const EnrollmentUncheckedCreateInputSchema: z.ZodType<Prisma.EnrollmentUncheckedCreateInput> = z.strictObject({
@@ -530,8 +602,8 @@ export const EnrollmentUncheckedCreateInputSchema: z.ZodType<Prisma.EnrollmentUn
 });
 
 export const EnrollmentUpdateInputSchema: z.ZodType<Prisma.EnrollmentUpdateInput> = z.strictObject({
-  studentId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
-  courseId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  course: z.lazy(() => CourseUpdateOneRequiredWithoutEnrollmentsNestedInputSchema).optional(),
+  student: z.lazy(() => StudentUpdateOneRequiredWithoutEnrollmentsNestedInputSchema).optional(),
 });
 
 export const EnrollmentUncheckedUpdateInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateInput> = z.strictObject({
@@ -545,8 +617,6 @@ export const EnrollmentCreateManyInputSchema: z.ZodType<Prisma.EnrollmentCreateM
 });
 
 export const EnrollmentUpdateManyMutationInputSchema: z.ZodType<Prisma.EnrollmentUpdateManyMutationInput> = z.strictObject({
-  studentId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
-  courseId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
 });
 
 export const EnrollmentUncheckedUpdateManyInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateManyInput> = z.strictObject({
@@ -633,6 +703,16 @@ export const DateTimeWithAggregatesFilterSchema: z.ZodType<Prisma.DateTimeWithAg
   _max: z.lazy(() => NestedDateTimeFilterSchema).optional(),
 });
 
+export const EnrollmentListRelationFilterSchema: z.ZodType<Prisma.EnrollmentListRelationFilter> = z.strictObject({
+  every: z.lazy(() => EnrollmentWhereInputSchema).optional(),
+  some: z.lazy(() => EnrollmentWhereInputSchema).optional(),
+  none: z.lazy(() => EnrollmentWhereInputSchema).optional(),
+});
+
+export const EnrollmentOrderByRelationAggregateInputSchema: z.ZodType<Prisma.EnrollmentOrderByRelationAggregateInput> = z.strictObject({
+  _count: z.lazy(() => SortOrderSchema).optional(),
+});
+
 export const StudentCountOrderByAggregateInputSchema: z.ZodType<Prisma.StudentCountOrderByAggregateInput> = z.strictObject({
   id: z.lazy(() => SortOrderSchema).optional(),
   firstName: z.lazy(() => SortOrderSchema).optional(),
@@ -716,6 +796,16 @@ export const IntWithAggregatesFilterSchema: z.ZodType<Prisma.IntWithAggregatesFi
   _max: z.lazy(() => NestedIntFilterSchema).optional(),
 });
 
+export const CourseScalarRelationFilterSchema: z.ZodType<Prisma.CourseScalarRelationFilter> = z.strictObject({
+  is: z.lazy(() => CourseWhereInputSchema).optional(),
+  isNot: z.lazy(() => CourseWhereInputSchema).optional(),
+});
+
+export const StudentScalarRelationFilterSchema: z.ZodType<Prisma.StudentScalarRelationFilter> = z.strictObject({
+  is: z.lazy(() => StudentWhereInputSchema).optional(),
+  isNot: z.lazy(() => StudentWhereInputSchema).optional(),
+});
+
 export const EnrollmentStudentIdCourseIdCompoundUniqueInputSchema: z.ZodType<Prisma.EnrollmentStudentIdCourseIdCompoundUniqueInput> = z.strictObject({
   studentId: z.string(),
   courseId: z.string(),
@@ -744,12 +834,124 @@ export const DateTimeFieldUpdateOperationsInputSchema: z.ZodType<Prisma.DateTime
   set: z.coerce.date().optional(),
 });
 
+export const EnrollmentCreateNestedManyWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentCreateNestedManyWithoutStudentInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateWithoutStudentInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyStudentInputEnvelopeSchema).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentUncheckedCreateNestedManyWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateWithoutStudentInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyStudentInputEnvelopeSchema).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentUpdateManyWithoutStudentNestedInputSchema: z.ZodType<Prisma.EnrollmentUpdateManyWithoutStudentNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateWithoutStudentInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema).array() ]).optional(),
+  upsert: z.union([ z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutStudentInputSchema), z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutStudentInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyStudentInputEnvelopeSchema).optional(),
+  set: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  disconnect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  delete: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutStudentInputSchema), z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutStudentInputSchema).array() ]).optional(),
+  updateMany: z.union([ z.lazy(() => EnrollmentUpdateManyWithWhereWithoutStudentInputSchema), z.lazy(() => EnrollmentUpdateManyWithWhereWithoutStudentInputSchema).array() ]).optional(),
+  deleteMany: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentUncheckedUpdateManyWithoutStudentNestedInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateWithoutStudentInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutStudentInputSchema).array() ]).optional(),
+  upsert: z.union([ z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutStudentInputSchema), z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutStudentInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyStudentInputEnvelopeSchema).optional(),
+  set: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  disconnect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  delete: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutStudentInputSchema), z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutStudentInputSchema).array() ]).optional(),
+  updateMany: z.union([ z.lazy(() => EnrollmentUpdateManyWithWhereWithoutStudentInputSchema), z.lazy(() => EnrollmentUpdateManyWithWhereWithoutStudentInputSchema).array() ]).optional(),
+  deleteMany: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentCreateNestedManyWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentCreateNestedManyWithoutCourseInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateWithoutCourseInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyCourseInputEnvelopeSchema).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentUncheckedCreateNestedManyWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateWithoutCourseInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyCourseInputEnvelopeSchema).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+});
+
 export const IntFieldUpdateOperationsInputSchema: z.ZodType<Prisma.IntFieldUpdateOperationsInput> = z.strictObject({
   set: z.number().optional(),
   increment: z.number().optional(),
   decrement: z.number().optional(),
   multiply: z.number().optional(),
   divide: z.number().optional(),
+});
+
+export const EnrollmentUpdateManyWithoutCourseNestedInputSchema: z.ZodType<Prisma.EnrollmentUpdateManyWithoutCourseNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateWithoutCourseInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema).array() ]).optional(),
+  upsert: z.union([ z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutCourseInputSchema), z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutCourseInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyCourseInputEnvelopeSchema).optional(),
+  set: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  disconnect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  delete: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutCourseInputSchema), z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutCourseInputSchema).array() ]).optional(),
+  updateMany: z.union([ z.lazy(() => EnrollmentUpdateManyWithWhereWithoutCourseInputSchema), z.lazy(() => EnrollmentUpdateManyWithWhereWithoutCourseInputSchema).array() ]).optional(),
+  deleteMany: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+});
+
+export const EnrollmentUncheckedUpdateManyWithoutCourseNestedInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateWithoutCourseInputSchema).array(), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema).array() ]).optional(),
+  connectOrCreate: z.union([ z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema), z.lazy(() => EnrollmentCreateOrConnectWithoutCourseInputSchema).array() ]).optional(),
+  upsert: z.union([ z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutCourseInputSchema), z.lazy(() => EnrollmentUpsertWithWhereUniqueWithoutCourseInputSchema).array() ]).optional(),
+  createMany: z.lazy(() => EnrollmentCreateManyCourseInputEnvelopeSchema).optional(),
+  set: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  disconnect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  delete: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  connect: z.union([ z.lazy(() => EnrollmentWhereUniqueInputSchema), z.lazy(() => EnrollmentWhereUniqueInputSchema).array() ]).optional(),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutCourseInputSchema), z.lazy(() => EnrollmentUpdateWithWhereUniqueWithoutCourseInputSchema).array() ]).optional(),
+  updateMany: z.union([ z.lazy(() => EnrollmentUpdateManyWithWhereWithoutCourseInputSchema), z.lazy(() => EnrollmentUpdateManyWithWhereWithoutCourseInputSchema).array() ]).optional(),
+  deleteMany: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+});
+
+export const CourseCreateNestedOneWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseCreateNestedOneWithoutEnrollmentsInput> = z.strictObject({
+  create: z.union([ z.lazy(() => CourseCreateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedCreateWithoutEnrollmentsInputSchema) ]).optional(),
+  connectOrCreate: z.lazy(() => CourseCreateOrConnectWithoutEnrollmentsInputSchema).optional(),
+  connect: z.lazy(() => CourseWhereUniqueInputSchema).optional(),
+});
+
+export const StudentCreateNestedOneWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentCreateNestedOneWithoutEnrollmentsInput> = z.strictObject({
+  create: z.union([ z.lazy(() => StudentCreateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedCreateWithoutEnrollmentsInputSchema) ]).optional(),
+  connectOrCreate: z.lazy(() => StudentCreateOrConnectWithoutEnrollmentsInputSchema).optional(),
+  connect: z.lazy(() => StudentWhereUniqueInputSchema).optional(),
+});
+
+export const CourseUpdateOneRequiredWithoutEnrollmentsNestedInputSchema: z.ZodType<Prisma.CourseUpdateOneRequiredWithoutEnrollmentsNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => CourseCreateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedCreateWithoutEnrollmentsInputSchema) ]).optional(),
+  connectOrCreate: z.lazy(() => CourseCreateOrConnectWithoutEnrollmentsInputSchema).optional(),
+  upsert: z.lazy(() => CourseUpsertWithoutEnrollmentsInputSchema).optional(),
+  connect: z.lazy(() => CourseWhereUniqueInputSchema).optional(),
+  update: z.union([ z.lazy(() => CourseUpdateToOneWithWhereWithoutEnrollmentsInputSchema), z.lazy(() => CourseUpdateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedUpdateWithoutEnrollmentsInputSchema) ]).optional(),
+});
+
+export const StudentUpdateOneRequiredWithoutEnrollmentsNestedInputSchema: z.ZodType<Prisma.StudentUpdateOneRequiredWithoutEnrollmentsNestedInput> = z.strictObject({
+  create: z.union([ z.lazy(() => StudentCreateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedCreateWithoutEnrollmentsInputSchema) ]).optional(),
+  connectOrCreate: z.lazy(() => StudentCreateOrConnectWithoutEnrollmentsInputSchema).optional(),
+  upsert: z.lazy(() => StudentUpsertWithoutEnrollmentsInputSchema).optional(),
+  connect: z.lazy(() => StudentWhereUniqueInputSchema).optional(),
+  update: z.union([ z.lazy(() => StudentUpdateToOneWithWhereWithoutEnrollmentsInputSchema), z.lazy(() => StudentUpdateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedUpdateWithoutEnrollmentsInputSchema) ]).optional(),
 });
 
 export const NestedStringFilterSchema: z.ZodType<Prisma.NestedStringFilter> = z.strictObject({
@@ -846,6 +1048,210 @@ export const NestedFloatFilterSchema: z.ZodType<Prisma.NestedFloatFilter> = z.st
   not: z.union([ z.number(),z.lazy(() => NestedFloatFilterSchema) ]).optional(),
 });
 
+export const EnrollmentCreateWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentCreateWithoutStudentInput> = z.strictObject({
+  course: z.lazy(() => CourseCreateNestedOneWithoutEnrollmentsInputSchema),
+});
+
+export const EnrollmentUncheckedCreateWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUncheckedCreateWithoutStudentInput> = z.strictObject({
+  courseId: z.string(),
+});
+
+export const EnrollmentCreateOrConnectWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentCreateOrConnectWithoutStudentInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema) ]),
+});
+
+export const EnrollmentCreateManyStudentInputEnvelopeSchema: z.ZodType<Prisma.EnrollmentCreateManyStudentInputEnvelope> = z.strictObject({
+  data: z.union([ z.lazy(() => EnrollmentCreateManyStudentInputSchema), z.lazy(() => EnrollmentCreateManyStudentInputSchema).array() ]),
+  skipDuplicates: z.boolean().optional(),
+});
+
+export const EnrollmentUpsertWithWhereUniqueWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUpsertWithWhereUniqueWithoutStudentInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedUpdateWithoutStudentInputSchema) ]),
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutStudentInputSchema) ]),
+});
+
+export const EnrollmentUpdateWithWhereUniqueWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUpdateWithWhereUniqueWithoutStudentInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  data: z.union([ z.lazy(() => EnrollmentUpdateWithoutStudentInputSchema), z.lazy(() => EnrollmentUncheckedUpdateWithoutStudentInputSchema) ]),
+});
+
+export const EnrollmentUpdateManyWithWhereWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUpdateManyWithWhereWithoutStudentInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentScalarWhereInputSchema),
+  data: z.union([ z.lazy(() => EnrollmentUpdateManyMutationInputSchema), z.lazy(() => EnrollmentUncheckedUpdateManyWithoutStudentInputSchema) ]),
+});
+
+export const EnrollmentScalarWhereInputSchema: z.ZodType<Prisma.EnrollmentScalarWhereInput> = z.strictObject({
+  AND: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+  OR: z.lazy(() => EnrollmentScalarWhereInputSchema).array().optional(),
+  NOT: z.union([ z.lazy(() => EnrollmentScalarWhereInputSchema), z.lazy(() => EnrollmentScalarWhereInputSchema).array() ]).optional(),
+  studentId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+  courseId: z.union([ z.lazy(() => StringFilterSchema), z.string() ]).optional(),
+});
+
+export const EnrollmentCreateWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentCreateWithoutCourseInput> = z.strictObject({
+  student: z.lazy(() => StudentCreateNestedOneWithoutEnrollmentsInputSchema),
+});
+
+export const EnrollmentUncheckedCreateWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUncheckedCreateWithoutCourseInput> = z.strictObject({
+  studentId: z.string(),
+});
+
+export const EnrollmentCreateOrConnectWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentCreateOrConnectWithoutCourseInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema) ]),
+});
+
+export const EnrollmentCreateManyCourseInputEnvelopeSchema: z.ZodType<Prisma.EnrollmentCreateManyCourseInputEnvelope> = z.strictObject({
+  data: z.union([ z.lazy(() => EnrollmentCreateManyCourseInputSchema), z.lazy(() => EnrollmentCreateManyCourseInputSchema).array() ]),
+  skipDuplicates: z.boolean().optional(),
+});
+
+export const EnrollmentUpsertWithWhereUniqueWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUpsertWithWhereUniqueWithoutCourseInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  update: z.union([ z.lazy(() => EnrollmentUpdateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedUpdateWithoutCourseInputSchema) ]),
+  create: z.union([ z.lazy(() => EnrollmentCreateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedCreateWithoutCourseInputSchema) ]),
+});
+
+export const EnrollmentUpdateWithWhereUniqueWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUpdateWithWhereUniqueWithoutCourseInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentWhereUniqueInputSchema),
+  data: z.union([ z.lazy(() => EnrollmentUpdateWithoutCourseInputSchema), z.lazy(() => EnrollmentUncheckedUpdateWithoutCourseInputSchema) ]),
+});
+
+export const EnrollmentUpdateManyWithWhereWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUpdateManyWithWhereWithoutCourseInput> = z.strictObject({
+  where: z.lazy(() => EnrollmentScalarWhereInputSchema),
+  data: z.union([ z.lazy(() => EnrollmentUpdateManyMutationInputSchema), z.lazy(() => EnrollmentUncheckedUpdateManyWithoutCourseInputSchema) ]),
+});
+
+export const CourseCreateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseCreateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.string(),
+  title: z.string(),
+  code: z.string(),
+  capacity: z.number().int(),
+});
+
+export const CourseUncheckedCreateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseUncheckedCreateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.string(),
+  title: z.string(),
+  code: z.string(),
+  capacity: z.number().int(),
+});
+
+export const CourseCreateOrConnectWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseCreateOrConnectWithoutEnrollmentsInput> = z.strictObject({
+  where: z.lazy(() => CourseWhereUniqueInputSchema),
+  create: z.union([ z.lazy(() => CourseCreateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedCreateWithoutEnrollmentsInputSchema) ]),
+});
+
+export const StudentCreateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentCreateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date().optional(),
+});
+
+export const StudentUncheckedCreateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentUncheckedCreateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  dateOfBirth: z.string(),
+  enrollmentDate: z.coerce.date().optional(),
+});
+
+export const StudentCreateOrConnectWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentCreateOrConnectWithoutEnrollmentsInput> = z.strictObject({
+  where: z.lazy(() => StudentWhereUniqueInputSchema),
+  create: z.union([ z.lazy(() => StudentCreateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedCreateWithoutEnrollmentsInputSchema) ]),
+});
+
+export const CourseUpsertWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseUpsertWithoutEnrollmentsInput> = z.strictObject({
+  update: z.union([ z.lazy(() => CourseUpdateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedUpdateWithoutEnrollmentsInputSchema) ]),
+  create: z.union([ z.lazy(() => CourseCreateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedCreateWithoutEnrollmentsInputSchema) ]),
+  where: z.lazy(() => CourseWhereInputSchema).optional(),
+});
+
+export const CourseUpdateToOneWithWhereWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseUpdateToOneWithWhereWithoutEnrollmentsInput> = z.strictObject({
+  where: z.lazy(() => CourseWhereInputSchema).optional(),
+  data: z.union([ z.lazy(() => CourseUpdateWithoutEnrollmentsInputSchema), z.lazy(() => CourseUncheckedUpdateWithoutEnrollmentsInputSchema) ]),
+});
+
+export const CourseUpdateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseUpdateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  title: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  code: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  capacity: z.union([ z.number().int(),z.lazy(() => IntFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const CourseUncheckedUpdateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.CourseUncheckedUpdateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  title: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  code: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  capacity: z.union([ z.number().int(),z.lazy(() => IntFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const StudentUpsertWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentUpsertWithoutEnrollmentsInput> = z.strictObject({
+  update: z.union([ z.lazy(() => StudentUpdateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedUpdateWithoutEnrollmentsInputSchema) ]),
+  create: z.union([ z.lazy(() => StudentCreateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedCreateWithoutEnrollmentsInputSchema) ]),
+  where: z.lazy(() => StudentWhereInputSchema).optional(),
+});
+
+export const StudentUpdateToOneWithWhereWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentUpdateToOneWithWhereWithoutEnrollmentsInput> = z.strictObject({
+  where: z.lazy(() => StudentWhereInputSchema).optional(),
+  data: z.union([ z.lazy(() => StudentUpdateWithoutEnrollmentsInputSchema), z.lazy(() => StudentUncheckedUpdateWithoutEnrollmentsInputSchema) ]),
+});
+
+export const StudentUpdateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentUpdateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const StudentUncheckedUpdateWithoutEnrollmentsInputSchema: z.ZodType<Prisma.StudentUncheckedUpdateWithoutEnrollmentsInput> = z.strictObject({
+  id: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  firstName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  lastName: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  email: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  dateOfBirth: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+  enrollmentDate: z.union([ z.coerce.date(),z.lazy(() => DateTimeFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const EnrollmentCreateManyStudentInputSchema: z.ZodType<Prisma.EnrollmentCreateManyStudentInput> = z.strictObject({
+  courseId: z.string(),
+});
+
+export const EnrollmentUpdateWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUpdateWithoutStudentInput> = z.strictObject({
+  course: z.lazy(() => CourseUpdateOneRequiredWithoutEnrollmentsNestedInputSchema).optional(),
+});
+
+export const EnrollmentUncheckedUpdateWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateWithoutStudentInput> = z.strictObject({
+  courseId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const EnrollmentUncheckedUpdateManyWithoutStudentInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateManyWithoutStudentInput> = z.strictObject({
+  courseId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const EnrollmentCreateManyCourseInputSchema: z.ZodType<Prisma.EnrollmentCreateManyCourseInput> = z.strictObject({
+  studentId: z.string(),
+});
+
+export const EnrollmentUpdateWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUpdateWithoutCourseInput> = z.strictObject({
+  student: z.lazy(() => StudentUpdateOneRequiredWithoutEnrollmentsNestedInputSchema).optional(),
+});
+
+export const EnrollmentUncheckedUpdateWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateWithoutCourseInput> = z.strictObject({
+  studentId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
+export const EnrollmentUncheckedUpdateManyWithoutCourseInputSchema: z.ZodType<Prisma.EnrollmentUncheckedUpdateManyWithoutCourseInput> = z.strictObject({
+  studentId: z.union([ z.string(),z.lazy(() => StringFieldUpdateOperationsInputSchema) ]).optional(),
+});
+
 /////////////////////////////////////////
 // ARGS
 /////////////////////////////////////////
@@ -909,6 +1315,7 @@ export const UserFindUniqueOrThrowArgsSchema: z.ZodType<Prisma.UserFindUniqueOrT
 
 export const StudentFindFirstArgsSchema: z.ZodType<Prisma.StudentFindFirstArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereInputSchema.optional(), 
   orderBy: z.union([ StudentOrderByWithRelationInputSchema.array(), StudentOrderByWithRelationInputSchema ]).optional(),
   cursor: StudentWhereUniqueInputSchema.optional(), 
@@ -919,6 +1326,7 @@ export const StudentFindFirstArgsSchema: z.ZodType<Prisma.StudentFindFirstArgs> 
 
 export const StudentFindFirstOrThrowArgsSchema: z.ZodType<Prisma.StudentFindFirstOrThrowArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereInputSchema.optional(), 
   orderBy: z.union([ StudentOrderByWithRelationInputSchema.array(), StudentOrderByWithRelationInputSchema ]).optional(),
   cursor: StudentWhereUniqueInputSchema.optional(), 
@@ -929,6 +1337,7 @@ export const StudentFindFirstOrThrowArgsSchema: z.ZodType<Prisma.StudentFindFirs
 
 export const StudentFindManyArgsSchema: z.ZodType<Prisma.StudentFindManyArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereInputSchema.optional(), 
   orderBy: z.union([ StudentOrderByWithRelationInputSchema.array(), StudentOrderByWithRelationInputSchema ]).optional(),
   cursor: StudentWhereUniqueInputSchema.optional(), 
@@ -956,16 +1365,19 @@ export const StudentGroupByArgsSchema: z.ZodType<Prisma.StudentGroupByArgs> = z.
 
 export const StudentFindUniqueArgsSchema: z.ZodType<Prisma.StudentFindUniqueArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereUniqueInputSchema, 
 }).strict();
 
 export const StudentFindUniqueOrThrowArgsSchema: z.ZodType<Prisma.StudentFindUniqueOrThrowArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereUniqueInputSchema, 
 }).strict();
 
 export const CourseFindFirstArgsSchema: z.ZodType<Prisma.CourseFindFirstArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereInputSchema.optional(), 
   orderBy: z.union([ CourseOrderByWithRelationInputSchema.array(), CourseOrderByWithRelationInputSchema ]).optional(),
   cursor: CourseWhereUniqueInputSchema.optional(), 
@@ -976,6 +1388,7 @@ export const CourseFindFirstArgsSchema: z.ZodType<Prisma.CourseFindFirstArgs> = 
 
 export const CourseFindFirstOrThrowArgsSchema: z.ZodType<Prisma.CourseFindFirstOrThrowArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereInputSchema.optional(), 
   orderBy: z.union([ CourseOrderByWithRelationInputSchema.array(), CourseOrderByWithRelationInputSchema ]).optional(),
   cursor: CourseWhereUniqueInputSchema.optional(), 
@@ -986,6 +1399,7 @@ export const CourseFindFirstOrThrowArgsSchema: z.ZodType<Prisma.CourseFindFirstO
 
 export const CourseFindManyArgsSchema: z.ZodType<Prisma.CourseFindManyArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereInputSchema.optional(), 
   orderBy: z.union([ CourseOrderByWithRelationInputSchema.array(), CourseOrderByWithRelationInputSchema ]).optional(),
   cursor: CourseWhereUniqueInputSchema.optional(), 
@@ -1013,16 +1427,19 @@ export const CourseGroupByArgsSchema: z.ZodType<Prisma.CourseGroupByArgs> = z.ob
 
 export const CourseFindUniqueArgsSchema: z.ZodType<Prisma.CourseFindUniqueArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereUniqueInputSchema, 
 }).strict();
 
 export const CourseFindUniqueOrThrowArgsSchema: z.ZodType<Prisma.CourseFindUniqueOrThrowArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereUniqueInputSchema, 
 }).strict();
 
 export const EnrollmentFindFirstArgsSchema: z.ZodType<Prisma.EnrollmentFindFirstArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereInputSchema.optional(), 
   orderBy: z.union([ EnrollmentOrderByWithRelationInputSchema.array(), EnrollmentOrderByWithRelationInputSchema ]).optional(),
   cursor: EnrollmentWhereUniqueInputSchema.optional(), 
@@ -1033,6 +1450,7 @@ export const EnrollmentFindFirstArgsSchema: z.ZodType<Prisma.EnrollmentFindFirst
 
 export const EnrollmentFindFirstOrThrowArgsSchema: z.ZodType<Prisma.EnrollmentFindFirstOrThrowArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereInputSchema.optional(), 
   orderBy: z.union([ EnrollmentOrderByWithRelationInputSchema.array(), EnrollmentOrderByWithRelationInputSchema ]).optional(),
   cursor: EnrollmentWhereUniqueInputSchema.optional(), 
@@ -1043,6 +1461,7 @@ export const EnrollmentFindFirstOrThrowArgsSchema: z.ZodType<Prisma.EnrollmentFi
 
 export const EnrollmentFindManyArgsSchema: z.ZodType<Prisma.EnrollmentFindManyArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereInputSchema.optional(), 
   orderBy: z.union([ EnrollmentOrderByWithRelationInputSchema.array(), EnrollmentOrderByWithRelationInputSchema ]).optional(),
   cursor: EnrollmentWhereUniqueInputSchema.optional(), 
@@ -1070,11 +1489,13 @@ export const EnrollmentGroupByArgsSchema: z.ZodType<Prisma.EnrollmentGroupByArgs
 
 export const EnrollmentFindUniqueArgsSchema: z.ZodType<Prisma.EnrollmentFindUniqueArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereUniqueInputSchema, 
 }).strict();
 
 export const EnrollmentFindUniqueOrThrowArgsSchema: z.ZodType<Prisma.EnrollmentFindUniqueOrThrowArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereUniqueInputSchema, 
 }).strict();
 
@@ -1130,11 +1551,13 @@ export const UserDeleteManyArgsSchema: z.ZodType<Prisma.UserDeleteManyArgs> = z.
 
 export const StudentCreateArgsSchema: z.ZodType<Prisma.StudentCreateArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   data: z.union([ StudentCreateInputSchema, StudentUncheckedCreateInputSchema ]),
 }).strict();
 
 export const StudentUpsertArgsSchema: z.ZodType<Prisma.StudentUpsertArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereUniqueInputSchema, 
   create: z.union([ StudentCreateInputSchema, StudentUncheckedCreateInputSchema ]),
   update: z.union([ StudentUpdateInputSchema, StudentUncheckedUpdateInputSchema ]),
@@ -1152,11 +1575,13 @@ export const StudentCreateManyAndReturnArgsSchema: z.ZodType<Prisma.StudentCreat
 
 export const StudentDeleteArgsSchema: z.ZodType<Prisma.StudentDeleteArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   where: StudentWhereUniqueInputSchema, 
 }).strict();
 
 export const StudentUpdateArgsSchema: z.ZodType<Prisma.StudentUpdateArgs> = z.object({
   select: StudentSelectSchema.optional(),
+  include: StudentIncludeSchema.optional(),
   data: z.union([ StudentUpdateInputSchema, StudentUncheckedUpdateInputSchema ]),
   where: StudentWhereUniqueInputSchema, 
 }).strict();
@@ -1180,11 +1605,13 @@ export const StudentDeleteManyArgsSchema: z.ZodType<Prisma.StudentDeleteManyArgs
 
 export const CourseCreateArgsSchema: z.ZodType<Prisma.CourseCreateArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   data: z.union([ CourseCreateInputSchema, CourseUncheckedCreateInputSchema ]),
 }).strict();
 
 export const CourseUpsertArgsSchema: z.ZodType<Prisma.CourseUpsertArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereUniqueInputSchema, 
   create: z.union([ CourseCreateInputSchema, CourseUncheckedCreateInputSchema ]),
   update: z.union([ CourseUpdateInputSchema, CourseUncheckedUpdateInputSchema ]),
@@ -1202,11 +1629,13 @@ export const CourseCreateManyAndReturnArgsSchema: z.ZodType<Prisma.CourseCreateM
 
 export const CourseDeleteArgsSchema: z.ZodType<Prisma.CourseDeleteArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   where: CourseWhereUniqueInputSchema, 
 }).strict();
 
 export const CourseUpdateArgsSchema: z.ZodType<Prisma.CourseUpdateArgs> = z.object({
   select: CourseSelectSchema.optional(),
+  include: CourseIncludeSchema.optional(),
   data: z.union([ CourseUpdateInputSchema, CourseUncheckedUpdateInputSchema ]),
   where: CourseWhereUniqueInputSchema, 
 }).strict();
@@ -1230,11 +1659,13 @@ export const CourseDeleteManyArgsSchema: z.ZodType<Prisma.CourseDeleteManyArgs> 
 
 export const EnrollmentCreateArgsSchema: z.ZodType<Prisma.EnrollmentCreateArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   data: z.union([ EnrollmentCreateInputSchema, EnrollmentUncheckedCreateInputSchema ]),
 }).strict();
 
 export const EnrollmentUpsertArgsSchema: z.ZodType<Prisma.EnrollmentUpsertArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereUniqueInputSchema, 
   create: z.union([ EnrollmentCreateInputSchema, EnrollmentUncheckedCreateInputSchema ]),
   update: z.union([ EnrollmentUpdateInputSchema, EnrollmentUncheckedUpdateInputSchema ]),
@@ -1252,11 +1683,13 @@ export const EnrollmentCreateManyAndReturnArgsSchema: z.ZodType<Prisma.Enrollmen
 
 export const EnrollmentDeleteArgsSchema: z.ZodType<Prisma.EnrollmentDeleteArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   where: EnrollmentWhereUniqueInputSchema, 
 }).strict();
 
 export const EnrollmentUpdateArgsSchema: z.ZodType<Prisma.EnrollmentUpdateArgs> = z.object({
   select: EnrollmentSelectSchema.optional(),
+  include: EnrollmentIncludeSchema.optional(),
   data: z.union([ EnrollmentUpdateInputSchema, EnrollmentUncheckedUpdateInputSchema ]),
   where: EnrollmentWhereUniqueInputSchema, 
 }).strict();

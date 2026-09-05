@@ -1,4 +1,4 @@
-import type { CreateCourse, RegisterStudent } from "../protocol";
+import type { CreateCourse, RegisterStudent } from "../scheme.protocol";
 import { createCourse, registerStudent } from "./academy";
 
 jest.mock("../repository/prisma", () => {

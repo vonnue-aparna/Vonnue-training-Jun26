@@ -14,7 +14,6 @@ app.use((req, res, next) => {
 });
 
 // STUDENT
-// const studentRoutes = express.Router()
 
 app.get("/student", async (req, res) => {
 	// const students =
@@ -27,10 +26,13 @@ app.post("/student", async (req, res) => {
 	});
 });
 
+app.post("/student/:id/enroll", async (req, res) => {
+	await service.enrollStudent(req.params.id, req.body.courseId)
+});
+
 // COURSE
 app.post("/courses", async (req, res) => {
 	await service.createCourse(req.body);
-    
 });
 
 // ERROR HANDLER

@@ -9,6 +9,7 @@ export const RetrievalQuerySchema = z.object({
 });
 export type RetrievalQuery = z.infer<typeof RetrievalQuerySchema>;
 
+// student
 export const RegisterStudentSchema = StudentSchema.pick({
 	firstName: true,
 	lastName: true,
@@ -30,3 +31,5 @@ export const CreateCourseSchema = CourseSchema.pick({
 });
 
 export type CreateCourse = z.infer<typeof CreateCourseSchema>;
+
+// enrollment

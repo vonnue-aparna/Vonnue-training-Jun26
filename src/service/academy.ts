@@ -5,8 +5,9 @@ import {
 	type CreateCourse,
 	type RegisterStudent,
 	type RetrievalQuery,
-} from "../protocol";
+} from "../scheme.protocol";
 import {repository} from "../repository/prisma";
+import { CourseFullError } from "../errors.protocol";
 
 // STUDENT
 
@@ -22,7 +23,15 @@ export async function registerStudent(newStudent: RegisterStudent) {
 	return await repository.registerStudent(newStudent);
 }
 
+export async function enrollStudent(studentId: string, courseId: string) {
+	let course = await repository.getCourse(courseId)
+	let enrolledCount = await repository.getCountOfEnrolledStudentsInThisCourse(courseId)
 
+	if(enrolledCount < course.capacity) {
+		await repository.enrollStudent(studentId, courseId)
+	}
+	throw new CourseFullError(`No seats left in course ${course.title}`)
+}
 
 
 

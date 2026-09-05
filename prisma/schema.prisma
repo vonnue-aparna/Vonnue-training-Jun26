@@ -32,7 +32,7 @@ model Student {
   dateOfBirth    String
   enrollmentDate DateTime @default(now())
 
-  
+  enrollments Enrollment[]
 }
 
 model Course {
@@ -40,11 +40,16 @@ model Course {
   title    String
   code     String @unique
   capacity Int
+
+  enrollments Enrollment[]
 }
 
 model Enrollment {
   studentId String
   courseId  String
+
+  course  Course  @relation(fields: [courseId], references: [id])
+  student Student @relation(fields: [studentId], references: [id])
 
   @@id([studentId, courseId])
 }
