@@ -27,7 +27,13 @@ app.post("/student", async (req, res) => {
 });
 
 app.post("/student/:id/enroll", async (req, res) => {
-	await service.enrollStudent(req.params.id, req.body.courseId)
+	res
+		.status(200)
+		.json(await service.enrollStudent(req.params.id, req.body.courseId));
+});
+
+app.get("/student/:id", async (req, res) => {
+	res.status(200).json(await service.getStudent(req.params.id));
 });
 
 // COURSE

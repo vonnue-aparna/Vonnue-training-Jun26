@@ -1,5 +1,5 @@
 import z from "zod";
-import { CourseSchema, StudentSchema } from "../generated-zod";
+import { CourseSchema, StudentSchema, StudentUncheckedCreateInputSchema } from "../generated-zod";
 
 export const RetrievalQuerySchema = z.object({
 	pageSize: z.number().min(1).optional(),

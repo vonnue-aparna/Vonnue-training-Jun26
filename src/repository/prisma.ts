@@ -54,6 +54,36 @@ export class PrismaRepository {
 		});
 	}
 
+	async getStudent(studentId: string) {
+		return await prisma.student.findUniqueOrThrow({
+			where: {
+				id: studentId
+			}
+		})
+	}
+
+	async getStudentEnrolledCourses(studentId: string) {
+		let enrollments = await this.getEnrollmentsByThisStudent(studentId)
+		const enrolledCourseIds = enrollments.map(enr=>enr.courseId)
+		let courses = await prisma.course.findMany({
+			where: {
+				id: {
+					in: enrolledCourseIds
+				}
+			}
+		})
+		
+		return courses
+	}
+
+	async getEnrollmentsByThisStudent(studentId: string) {
+		return await prisma.enrollment.findMany({
+			where: {
+				studentId: studentId
+			}
+		})
+	}
+
 	// course
 
 	async createCourse(newCourse: CreateCourse) {
