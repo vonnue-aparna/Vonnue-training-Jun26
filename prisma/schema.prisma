@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users {
+  id        Int       @id @default(autoincrement())
+  email     String   @unique @db.VarChar(30)
+  password  String
+  createdat DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model course {
+  id       Int    @id @default(autoincrement())
+  title    String @db.VarChar(100)
+  code     String   @unique
+  capacity Int?
+}
+
+model student {
+  id             Int      @id @default(autoincrement())
+  firstname      String   @db.VarChar(50)
+  lastname       String   @db.VarChar(50)
+  email          String  @unique @db.VarChar(30)
+  dateofbirth    DateTime @db.Date
+  enrollmentdate DateTime @db.Date
+  courses        String?[]
+}
