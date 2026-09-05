@@ -1,0 +1,9 @@
+node_modules/
+
+/generated/prisma
+
+.vitest/
+/generated/prisma
+.agents
+.claude
+.windsurf
