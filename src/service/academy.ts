@@ -7,7 +7,7 @@ import {
 	type RetrievalQuery,
 } from "../scheme.protocol";
 import { repository } from "../repository/prisma";
-import { CourseFullError } from "../errors.protocol";
+import { BadRequestError, CourseFullError } from "../errors.protocol";
 
 // STUDENT
 
@@ -24,6 +24,9 @@ export async function registerStudent(newStudent: RegisterStudent) {
 }
 
 export async function enrollStudent(studentId: string, courseId: string) {
+	if(!studentId || !courseId) {
+		throw new BadRequestError("no studentid or courseid found")
+	}
 	let course = await repository.getCourse(courseId);
 	let enrolledCount =
 		await repository.getCountOfEnrolledStudentsInThisCourse(courseId);

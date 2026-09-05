@@ -36,6 +36,8 @@ app.get("/student/:id", async (req, res) => {
 	res.status(200).json(await service.getStudent(req.params.id));
 });
 
+// app.patch("/")
+
 // COURSE
 app.post("/courses", async (req, res) => {
 	await service.createCourse(req.body);
@@ -44,9 +46,8 @@ app.post("/courses", async (req, res) => {
 // ERROR HANDLER
 // @ts-ignore
 app.use((err, req, res, next) => {
-	console.log("Error", err.message);
 	res.status(500).json({
-		message: err,
+		message: err.constructor.name,
 	});
 });
 // app.use("/student", studentRoutes)
