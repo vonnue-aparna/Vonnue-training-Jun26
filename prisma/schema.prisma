@@ -31,6 +31,8 @@ model Student {
   email          String   @unique
   dateOfBirth    String
   enrollmentDate DateTime @default(now())
+
+  
 }
 
 model Course {
@@ -38,4 +40,11 @@ model Course {
   title    String
   code     String @unique
   capacity Int
+}
+
+model Enrollment {
+  studentId String
+  courseId  String
+
+  @@id([studentId, courseId])
 }
