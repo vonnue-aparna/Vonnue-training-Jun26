@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+// npx prisma migrate dev --name init
+// npx prisma generate
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student{
+  id Int @id @default(autoincrement())
+  firstName String
+  lastName String
+  email String @unique
+  dob DateTime
+  enrollmentDate DateTime
+}
+
+model Course{
+  id Int @id @default(autoincrement())
+  title String
+  code String @unique
+  capacity Int
+  noStudentsEnrolled Int
+}
+
+model User{
+  id Int @id @default(autoincrement())
+  email String @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+}
+
+
+
+ 
+
