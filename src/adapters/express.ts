@@ -1,6 +1,5 @@
 import express, { type Request, type Response } from "express";
-import argon2 from "argon2";
-import { expressjwt } from "express-jwt";
+
 import * as service from "../service/academy";
 
 const app = express();
