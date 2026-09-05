@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id             Int           @id @default(autoincrement())
+  firstName      String
+  lastName       String
+  email          String        @unique
+  dateOfBirth    DateTime
+  enrollmentDate DateTime
+  Enrollments    Enrollments[]
+  Course         Course[]
+}
+
+model Course {
+  id          Int           @id @default(autoincrement())
+  title       String
+  code        String        @unique
+  capacity    Int
+  Enrollments Enrollments[]
+  Student     Student[]
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Enrollments {
+  id        Int      @id @default(autoincrement())
+  studentid Int?
+  courseid  Int?
+  Course    Course?  @relation(fields: [courseid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Student   Student? @relation(fields: [studentid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+ 
+}
