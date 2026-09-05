@@ -14,6 +14,6 @@ export async function getAllStudents(query: RetrievalQuery) {
 
 export async function registerStudent(newStudent: RegisterStudent) {
 	RegisterStudentSchema.strict().parse(newStudent);
-
+    console.log("GGGG", repository)
 	return await repository.registerStudent(newStudent);
 }
