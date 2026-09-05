@@ -1,12 +1,15 @@
+-----Q 1--------
 select * from customer where first_name like 'A%' ORDER BY first_name;
-
+-----Q 2--------
 select title,length from film where length>120 ORDER BY length desc LIMIT 10;
+
+-----Q 3--------
 select DISTINCT rating from film; 
 
-
+-----Q 4--------
 select name,count(film.language_id) from film RIGHT JOIN language on film.language_id=language.language_id GROUP BY name;
 
-
+-----Q 5--------
 SELECT first_name,last_name,store_id from staff ORDER BY store_id;
 
 -----Q 6--------
