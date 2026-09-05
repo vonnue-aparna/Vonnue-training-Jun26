@@ -1,9 +1,42 @@
-import express from "express";
+import express, { type Request, type Response } from "express";
 import argon2 from "argon2";
 import { expressjwt } from "express-jwt";
+import * as service from '../service/academy'
 
 const app = express();
 
-app.post("/students", async (req, res) => {
-    const students = 
+app.use(express.json({limit: '100kb'}))
+
+// LOGGER
+app.use((req, res, next)=>{
+    console.log(`${req.method} body: ${JSON.stringify(req.body)}`)
+    next()
+})
+
+// student
+// const studentRoutes = express.Router()
+
+app.get("/student", async (req, res) => {
+    // const students = 
 });
+
+app.post('/student', async (req, res) => {
+    await service.registerStudent(req.body)
+    res.status(201).json({
+        message: "Student registered"
+    })
+})
+
+// ERROR HANDLER
+// @ts-ignore
+app.use((err, req, res, next)=>{
+    console.log(err, res)
+    res.status(500).json({
+        message: err
+    })
+})
+// app.use("/student", studentRoutes)
+
+app.listen(3000, ()=>{
+    console.log("Server started")
+})

@@ -25,10 +25,12 @@ model User {
 }
 
 model Student {
-  id        String @id
-  firstName String
-  lastName  String
-  email     String @unique
+  id             String   @id
+  firstName      String
+  lastName       String
+  email          String   @unique
+  dateOfBirth    String
+  enrollmentDate String
 }
 
 model Course {
