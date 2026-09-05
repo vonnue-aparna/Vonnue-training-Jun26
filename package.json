@@ -1,0 +1,44 @@
+{
+  "name": "vonnue-training-jun26",
+  "version": "1.0.0",
+  "description": "This repository is used for the trainee assessment submissions.",
+  "homepage": "https://github.com/vonnue-aparna/Vonnue-training-Jun26#readme",
+  "bugs": {
+    "url": "https://github.com/vonnue-aparna/Vonnue-training-Jun26/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vonnue-aparna/Vonnue-training-Jun26.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "NODE_OPTIONS='--experimental-vm-modules' npx jest"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.4.1",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.0",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "argon2": "^0.45.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-jwt": "^8.5.1",
+    "helmet": "^8.3.0",
+    "jest": "^30.5.1",
+    "pg": "^8.23.0",
+    "rate-limiter": "^0.2.0",
+    "ts-jest": "^29.4.12",
+    "zod": "^4.5.4",
+    "zod-prisma-types": "^3.3.11"
+  }
+}
